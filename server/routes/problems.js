@@ -1,39 +1,36 @@
 const express = require('express');
 const router = express.Router();
 const Problem = require('../models/Problem');
+const { csesProblems } = require('../data/csesProblems');
 
-// Get all problems
+// GET /api/problems - list all problems
 router.get('/', async (req, res) => {
   try {
-    const problems = await Problem.find().select('-code');
-    res.json(problems);
-  } catch (error) {
-    res.status(500).json({ message: error.message });
+    // Try database first
+    const problems = await Problem.find().select('-starterCode');
+    if (problems.length > 0) {
+      return res.json(problems);
+    }
+  } catch (err) {
+    // DB not available
   }
+  // Fallback to in-memory data
+  const summary = csesProblems.map(({ starterCode, ...rest }) => rest);
+  res.json(summary);
 });
 
-// Get single problem by slug
+// GET /api/problems/:slug - get a single problem
 router.get('/:slug', async (req, res) => {
   try {
     const problem = await Problem.findOne({ slug: req.params.slug });
-    if (!problem) {
-      return res.status(404).json({ message: 'Problem not found' });
-    }
-    res.json(problem);
-  } catch (error) {
-    res.status(500).json({ message: error.message });
+    if (problem) return res.json(problem);
+  } catch (err) {
+    // DB not available
   }
-});
-
-// Create a new problem
-router.post('/', async (req, res) => {
-  try {
-    const problem = new Problem(req.body);
-    await problem.save();
-    res.status(201).json(problem);
-  } catch (error) {
-    res.status(400).json({ message: error.message });
-  }
+  // Fallback to in-memory
+  const problem = csesProblems.find(p => p.slug === req.params.slug);
+  if (!problem) return res.status(404).json({ error: 'Problem not found' });
+  res.json(problem);
 });
 
 module.exports = router;
