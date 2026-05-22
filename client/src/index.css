@@ -114,8 +114,8 @@ a:hover {
 /* ===== Glass Panel ===== */
 .glass-panel {
   background: var(--bg-glass);
-  backdrop-filter: blur(20px);
   -webkit-backdrop-filter: blur(20px);
+  backdrop-filter: blur(20px);
   border: 1px solid var(--border-color);
   border-radius: var(--radius-lg);
   box-shadow: var(--shadow-md);
@@ -131,6 +131,7 @@ a:hover {
   justify-content: space-between;
   padding: 0.75rem 1.5rem;
   background: rgba(10, 10, 18, 0.88);
+  -webkit-backdrop-filter: blur(20px);
   backdrop-filter: blur(20px);
   border-bottom: 1px solid var(--border-color);
 }
@@ -181,6 +182,28 @@ a:hover {
 
 .navbar-links a.active {
   color: var(--accent-primary);
+}
+
+.nav-divider {
+  width: 1px;
+  height: 18px;
+  background: var(--border-color);
+  margin: 0 0.4rem;
+}
+
+.nav-github {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+}
+
+.nav-github svg {
+  opacity: 0.7;
+  transition: opacity var(--transition-fast);
+}
+
+.nav-github:hover svg {
+  opacity: 1;
 }
 
 /* ===== Layout ===== */
@@ -552,6 +575,7 @@ a:hover {
   background: var(--bg-glass);
   border: 1px solid var(--border-color);
   border-radius: var(--radius-md);
+  -webkit-backdrop-filter: blur(10px);
   backdrop-filter: blur(10px);
 }
 
@@ -620,6 +644,7 @@ a:hover {
   border: 2px solid transparent;
   position: relative;
   font-family: var(--font-mono);
+  -webkit-user-select: none;
   user-select: none;
 }
 
@@ -778,6 +803,7 @@ a:hover {
   background: var(--bg-glass);
   border: 1px solid var(--border-color);
   border-radius: var(--radius-md);
+  -webkit-backdrop-filter: blur(10px);
   backdrop-filter: blur(10px);
 }
 
@@ -871,6 +897,7 @@ a:hover {
   background: var(--bg-glass);
   border: 1px solid var(--border-color);
   border-radius: var(--radius-lg);
+  -webkit-backdrop-filter: blur(20px);
   backdrop-filter: blur(20px);
   text-align: left;
   cursor: pointer;
