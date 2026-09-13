@@ -10,16 +10,16 @@ export default function Home() {
       status: 'available',
     },
     {
+      icon: '📈',
+      title: 'Graph Visualizer',
+      description: 'BFS, DFS, Dijkstra, topological sort, and cycle detection with step-by-step animations.',
+      link: '/graph',
+      status: 'available',
+    },
+    {
       icon: '🌳',
       title: 'Tree Visualizer',
       description: 'Binary trees, BST, AVL, Red-Black trees with insert, delete, and traversal animations.',
-      link: '#',
-      status: 'coming-soon',
-    },
-    {
-      icon: '📈',
-      title: 'Graph Visualizer',
-      description: 'BFS, DFS, Dijkstra, Bellman-Ford, Floyd-Warshall with step-by-step animations.',
       link: '#',
       status: 'coming-soon',
     },
@@ -54,8 +54,11 @@ export default function Home() {
           Understand complex algorithms through interactive, step-by-step visualizations.
           Write your own code and watch data structures come alive.
         </p>
-        <Link to="/dp" className="btn btn-primary" style={{ padding: '0.75rem 2rem', fontSize: '1rem' }}>
+        <Link to="/dp" className="btn btn-primary" style={{ padding: '0.75rem 2rem', fontSize: '1rem', marginRight: '1rem' }}>
           🚀 Launch DP Visualizer
+        </Link>
+        <Link to="/graph" className="btn btn-primary" style={{ padding: '0.75rem 2rem', fontSize: '1rem' }}>
+          🔍 Launch Graph Visualizer
         </Link>
       </div>
 

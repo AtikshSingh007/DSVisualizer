@@ -20,6 +20,11 @@ export default function Navbar() {
             DP Visualizer
           </Link>
         </li>
+        <li>
+          <Link to="/graph" className={location.pathname.startsWith('/graph') ? 'active' : ''}>
+            Graph Visualizer
+          </Link>
+        </li>
         <li className="nav-divider" aria-hidden="true"></li>
         <li>
           <a
