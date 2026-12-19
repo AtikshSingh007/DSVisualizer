@@ -5,6 +5,8 @@
  * Records comparisons, swaps, and array state changes during sorting algorithms.
  */
 
+import { ComplexityTracker } from './complexityHelper.js';
+
 export function createSortingTracer() {
   const trace = [];
   let isTracing = true;
@@ -14,6 +16,7 @@ export function createSortingTracer() {
     arrayAccesses: 0
   };
   let currentArray = null;
+  let complexityTracker = null;
 
   // Create snapshot of current array state
   function createSnapshot(arr) {
@@ -83,6 +86,7 @@ export function createSortingTracer() {
     if (!isTracing) return arr[i] - arr[j];
 
     stats.comparisons++;
+    if (complexityTracker) complexityTracker.recordOperation(1);
     
     const iVal = arr[i];
     const jVal = arr[j];
@@ -98,6 +102,8 @@ export function createSortingTracer() {
       timestamp: Date.now()
     });
 
+    if (complexityTracker) complexityTracker.snapshot();
+
     return result;
   }
 
@@ -111,6 +117,7 @@ export function createSortingTracer() {
     if (i === j) return; // No need to swap if same index
 
     stats.swaps++;
+    if (complexityTracker) complexityTracker.recordOperation(1);
     
     const iVal = arr[i];
     const jVal = arr[j];
@@ -128,6 +135,8 @@ export function createSortingTracer() {
       step: trace.length,
       timestamp: Date.now()
     });
+
+    if (complexityTracker) complexityTracker.snapshot();
   }
 
   // Helper: Mark index as sorted (final position)
@@ -198,6 +207,13 @@ export function createSortingTracer() {
       arrayAccesses: 0
     };
     currentArray = null;
+    
+    // Extract algorithm name and complexity from inputs if provided
+    const algorithmName = inputs.algorithmName || 'Sorting Algorithm';
+    const expectedComplexity = inputs.complexity || 'O(n²)';
+    
+    // Initialize complexity tracker
+    complexityTracker = new ComplexityTracker(algorithmName, expectedComplexity);
 
     try {
       // Extract array from inputs
@@ -209,9 +225,13 @@ export function createSortingTracer() {
           error: 'No valid input array provided. Use inputs.array = [5,2,8,1,9]',
           trace: [],
           array: [],
-          stats
+          stats,
+          complexityData: null
         };
       }
+
+      // Initialize complexity tracker with input size
+      complexityTracker.initialize(inputArray.length);
 
       // Record initial state
       const tracedArray = createTracedArray(inputArray);
@@ -222,6 +242,8 @@ export function createSortingTracer() {
         step: trace.length,
         timestamp: Date.now()
       });
+      
+      complexityTracker.snapshot();
 
       // Create user function with tracing utilities
       const userFn = new Function(
@@ -259,12 +281,15 @@ export function createSortingTracer() {
         step: trace.length,
         timestamp: Date.now()
       });
+      
+      complexityTracker.snapshot();
 
       return {
         success: true,
         trace: [...trace],
         array: createSnapshot(tracedArray),
         stats: { ...stats },
+        complexityData: complexityTracker.getComplexityData(),
         result
       };
     } catch (err) {
@@ -274,7 +299,8 @@ export function createSortingTracer() {
         error: err.message,
         trace: [...trace],
         array: currentArray ? createSnapshot(currentArray) : [],
-        stats: { ...stats }
+        stats: { ...stats },
+        complexityData: complexityTracker ? complexityTracker.getComplexityData() : null
       };
     }
   }
