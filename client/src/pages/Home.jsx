@@ -1,5 +1,6 @@
 import { Link } from 'react-router-dom';
 import StatsCounter from '../components/StatsCounter';
+import SearchBar from '../components/SearchBar';
 
 export default function Home() {
   const visualizers = [
@@ -64,12 +65,16 @@ export default function Home() {
         
         <StatsCounter stats={stats} />
         
-        <Link to="/dp" className="btn btn-primary" style={{ padding: '0.75rem 2rem', fontSize: '1rem', marginRight: '1rem' }}>
-          🚀 Launch DP Visualizer
-        </Link>
-        <Link to="/graph" className="btn btn-primary" style={{ padding: '0.75rem 2rem', fontSize: '1rem' }}>
-          🔍 Launch Graph Visualizer
-        </Link>
+        <SearchBar />
+        
+        <div style={{ marginTop: '2rem' }}>
+          <Link to="/dp" className="btn btn-primary" style={{ padding: '0.75rem 2rem', fontSize: '1rem', marginRight: '1rem' }}>
+            🚀 Launch DP Visualizer
+          </Link>
+          <Link to="/graph" className="btn btn-primary" style={{ padding: '0.75rem 2rem', fontSize: '1rem' }}>
+            🔍 Launch Graph Visualizer
+          </Link>
+        </div>
       </div>
 
       <div className="home-cards">
