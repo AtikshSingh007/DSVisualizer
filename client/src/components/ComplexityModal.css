@@ -1,0 +1,333 @@
+/* Modal Backdrop */
+.complexity-modal-backdrop {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: rgba(0, 0, 0, 0.75);
+  backdrop-filter: blur(4px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 1000;
+  padding: 1rem;
+  animation: backdropFadeIn 0.3s ease;
+}
+
+@keyframes backdropFadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+/* Modal Container */
+.complexity-modal {
+  background: var(--bg-secondary);
+  border-radius: 16px;
+  border: 1px solid var(--border-color);
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.5);
+  max-width: 600px;
+  width: 100%;
+  max-height: 90vh;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  animation: modalSlideIn 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+@keyframes modalSlideIn {
+  from {
+    opacity: 0;
+    transform: translateY(-20px) scale(0.95);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+/* Header */
+.complexity-modal-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 1.5rem;
+  border-bottom: 1px solid var(--border-color);
+  background: var(--bg-tertiary);
+}
+
+.complexity-modal-title-wrapper {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.complexity-modal-emoji {
+  font-size: 2rem;
+  line-height: 1;
+}
+
+.complexity-modal-title {
+  margin: 0;
+  font-size: 1.5rem;
+  font-weight: 700;
+  color: var(--text-primary);
+  line-height: 1.2;
+}
+
+.complexity-modal-close {
+  background: transparent;
+  border: none;
+  color: var(--text-secondary);
+  font-size: 1.5rem;
+  cursor: pointer;
+  padding: 0.5rem;
+  line-height: 1;
+  transition: all 0.2s ease;
+  border-radius: 8px;
+}
+
+.complexity-modal-close:hover {
+  color: var(--text-primary);
+  background: rgba(255, 255, 255, 0.1);
+}
+
+.complexity-modal-close:focus {
+  outline: 2px solid var(--accent-primary);
+  outline-offset: 2px;
+}
+
+/* Content */
+.complexity-modal-content {
+  flex: 1;
+  overflow-y: auto;
+  padding: 1.5rem;
+}
+
+/* Smooth scrollbar */
+.complexity-modal-content::-webkit-scrollbar {
+  width: 8px;
+}
+
+.complexity-modal-content::-webkit-scrollbar-track {
+  background: var(--bg-tertiary);
+}
+
+.complexity-modal-content::-webkit-scrollbar-thumb {
+  background: var(--accent-primary);
+  border-radius: 4px;
+}
+
+/* Sections */
+.complexity-section {
+  margin-bottom: 2rem;
+}
+
+.complexity-section:last-child {
+  margin-bottom: 0;
+}
+
+.complexity-section h3 {
+  font-size: 1rem;
+  font-weight: 600;
+  color: var(--accent-primary);
+  margin: 0 0 0.75rem 0;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.complexity-description {
+  color: var(--text-primary);
+  line-height: 1.6;
+  font-size: 0.9375rem;
+  margin: 0;
+}
+
+/* Visualization */
+.complexity-visualization {
+  background: var(--bg-tertiary);
+  border-radius: 12px;
+  padding: 1rem;
+  border: 1px solid var(--border-color);
+}
+
+.complexity-curve-svg {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+
+.complexity-growth {
+  margin: 0.75rem 0 0 0;
+  text-align: center;
+  color: var(--text-secondary);
+  font-size: 0.875rem;
+  font-style: italic;
+}
+
+/* Color variables for complexity categories */
+:root {
+  --complexity-excellent: #10b981;
+  --complexity-good: #f59e0b;
+  --complexity-moderate: #f97316;
+  --complexity-poor: #ef4444;
+}
+
+/* Examples List */
+.complexity-examples {
+  margin: 0;
+  padding-left: 1.5rem;
+  color: var(--text-primary);
+}
+
+.complexity-examples li {
+  margin-bottom: 0.5rem;
+  line-height: 1.6;
+  font-size: 0.9375rem;
+}
+
+.complexity-examples li:last-child {
+  margin-bottom: 0;
+}
+
+/* Algorithm Tags */
+.complexity-algorithms {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.algorithm-tag {
+  background: linear-gradient(135deg, var(--accent-primary), var(--accent-secondary));
+  color: white;
+  padding: 0.5rem 1rem;
+  border-radius: 20px;
+  font-size: 0.875rem;
+  font-weight: 600;
+  display: inline-block;
+}
+
+/* Performance Rating */
+.complexity-performance {
+  padding: 1rem;
+  border-radius: 12px;
+  font-size: 0.9375rem;
+  line-height: 1.6;
+  border: 2px solid;
+}
+
+.complexity-performance.excellent {
+  background: rgba(16, 185, 129, 0.1);
+  border-color: #10b981;
+  color: #10b981;
+}
+
+.complexity-performance.good {
+  background: rgba(245, 158, 11, 0.1);
+  border-color: #f59e0b;
+  color: #f59e0b;
+}
+
+.complexity-performance.moderate {
+  background: rgba(249, 115, 22, 0.1);
+  border-color: #f97316;
+  color: #f97316;
+}
+
+.complexity-performance.poor {
+  background: rgba(239, 68, 68, 0.1);
+  border-color: #ef4444;
+  color: #ef4444;
+}
+
+.complexity-performance strong {
+  font-weight: 700;
+}
+
+/* Footer */
+.complexity-modal-footer {
+  padding: 1.5rem;
+  border-top: 1px solid var(--border-color);
+  background: var(--bg-tertiary);
+  display: flex;
+  justify-content: flex-end;
+}
+
+.complexity-modal-button {
+  background: linear-gradient(135deg, var(--accent-primary), var(--accent-secondary));
+  color: white;
+  border: none;
+  padding: 0.75rem 2rem;
+  border-radius: 8px;
+  font-size: 1rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  box-shadow: 0 4px 12px rgba(124, 58, 237, 0.3);
+}
+
+.complexity-modal-button:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 20px rgba(124, 58, 237, 0.4);
+}
+
+.complexity-modal-button:active {
+  transform: translateY(0);
+}
+
+.complexity-modal-button:focus {
+  outline: 2px solid var(--accent-primary);
+  outline-offset: 2px;
+}
+
+/* Responsive adjustments */
+@media (max-width: 768px) {
+  .complexity-modal {
+    max-width: 100%;
+    max-height: 100vh;
+    border-radius: 0;
+  }
+
+  .complexity-modal-header {
+    padding: 1rem;
+  }
+
+  .complexity-modal-title {
+    font-size: 1.25rem;
+  }
+
+  .complexity-modal-emoji {
+    font-size: 1.5rem;
+  }
+
+  .complexity-modal-content {
+    padding: 1rem;
+  }
+
+  .complexity-section {
+    margin-bottom: 1.5rem;
+  }
+
+  .complexity-modal-footer {
+    padding: 1rem;
+  }
+
+  .algorithm-tag {
+    padding: 0.4rem 0.8rem;
+    font-size: 0.8125rem;
+  }
+}
+
+/* Accessibility */
+@media (prefers-reduced-motion: reduce) {
+  .complexity-modal-backdrop,
+  .complexity-modal,
+  .complexity-modal-button {
+    animation: none;
+    transition: none;
+  }
+}
