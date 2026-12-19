@@ -6,8 +6,10 @@ export default function VisualizerCard({ visualizer, index }) {
   const cardRef = useRef(null);
 
   useEffect(() => {
-    if (cardRef.current) {
-      VanillaTilt.init(cardRef.current, {
+    const element = cardRef.current;
+    
+    if (element) {
+      VanillaTilt.init(element, {
         max: 8,
         speed: 400,
         glare: true,
@@ -18,8 +20,8 @@ export default function VisualizerCard({ visualizer, index }) {
     }
 
     return () => {
-      if (cardRef.current?.vanillaTilt) {
-        cardRef.current.vanillaTilt.destroy();
+      if (element?.vanillaTilt) {
+        element.vanillaTilt.destroy();
       }
     };
   }, []);
