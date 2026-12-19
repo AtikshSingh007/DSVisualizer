@@ -30,6 +30,11 @@ export default function Navbar() {
             Tree Visualizer
           </Link>
         </li>
+        <li>
+          <Link to="/sorting" className={location.pathname.startsWith('/sorting') ? 'active' : ''}>
+            Sorting Visualizer
+          </Link>
+        </li>
         <li className="nav-divider" aria-hidden="true"></li>
         <li>
           <a

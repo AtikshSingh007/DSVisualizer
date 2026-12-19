@@ -4,6 +4,7 @@ import Home from './pages/Home';
 import DPPage from './pages/DPPage';
 import GraphPage from './pages/GraphPage';
 import TreePage from './pages/TreePage';
+import SortingPage from './pages/SortingPage';
 
 export default function App() {
   return (
@@ -14,6 +15,7 @@ export default function App() {
         <Route path="/dp" element={<DPPage />} />
         <Route path="/graph" element={<GraphPage />} />
         <Route path="/tree" element={<TreePage />} />
+        <Route path="/sorting" element={<SortingPage />} />
       </Routes>
     </Router>
   );
