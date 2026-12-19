@@ -7,6 +7,7 @@ import TreePage from './pages/TreePage';
 import SortingPage from './pages/SortingPage';
 import StackQueuePage from './pages/StackQueuePage';
 import LinkedListPage from './pages/LinkedListPage';
+import ComparisonPage from './pages/ComparisonPage';
 
 export default function App() {
   return (
@@ -20,6 +21,7 @@ export default function App() {
         <Route path="/sorting" element={<SortingPage />} />
         <Route path="/stack-queue" element={<StackQueuePage />} />
         <Route path="/linked-list" element={<LinkedListPage />} />
+        <Route path="/compare" element={<ComparisonPage />} />
       </Routes>
     </Router>
   );

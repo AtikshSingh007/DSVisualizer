@@ -46,6 +46,11 @@ export default function Navbar() {
             Linked List
           </Link>
         </li>
+        <li>
+          <Link to="/compare" className={location.pathname.startsWith('/compare') ? 'active' : ''}>
+            Compare
+          </Link>
+        </li>
         <li className="nav-divider" aria-hidden="true"></li>
         <li>
           <ThemeToggle />

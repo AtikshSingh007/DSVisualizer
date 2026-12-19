@@ -76,34 +76,34 @@
 
 ## Phase 2: Dark/Light Theme System 🌓
 
-- [-] 2.1 Create theme system infrastructure
+- [x] 2.1 Create theme system infrastructure
   - Create themes.js with dark and light palettes
   - Set up ThemeContext with React Context API
   - Implement theme persistence (localStorage)
   - Create useTheme custom hook
   - **Commit:** "feat(theme): create theme system infrastructure"
 
-- [~] 2.2 Design light theme color palette
+- [x] 2.2 Design light theme color palette
   - Define all light theme CSS variables
   - Ensure sufficient contrast for accessibility
   - Test colors with WCAG standards
   - Create theme preview
 
-- [~] 2.3 Implement theme toggle component
+- [x] 2.3 Implement theme toggle component
   - Create ThemeToggle button in Navbar
   - Add sun/moon icon animation
   - Implement smooth transition between themes
   - Add tooltip ("Toggle theme")
   - **Commit:** "feat(theme): implement theme toggle with smooth transitions"
 
-- [~] 2.4 Apply theme to all pages
+- [x] 2.4 Apply theme to all pages
   - Update all components to use CSS variables
   - Test theme switching on every page
   - Fix any hard-coded colors
   - Ensure visualizations work in both themes
   - **Commit:** "feat(theme): apply theme system to all pages"
 
-- [~] 2.5 Add theme transition animations
+- [x] 2.5 Add theme transition animations
   - Implement CSS transitions for theme changes
   - Add fade effect for smooth color transitions
   - Optimize performance
@@ -113,7 +113,7 @@
 
 ## Phase 3: Side-by-Side Algorithm Comparison ⚖️
 
-- [~] 3.1 Create comparison page structure
+- [-] 3.1 Create comparison page structure
   - Create ComparisonPage.jsx with split-view layout
   - Add /compare route in App.jsx
   - Build AlgorithmSelector components (left and right)
