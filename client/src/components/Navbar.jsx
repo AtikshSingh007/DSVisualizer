@@ -1,4 +1,5 @@
 import { Link, useLocation } from 'react-router-dom';
+import ThemeToggle from './ThemeToggle';
 
 export default function Navbar() {
   const location = useLocation();
@@ -46,6 +47,9 @@ export default function Navbar() {
           </Link>
         </li>
         <li className="nav-divider" aria-hidden="true"></li>
+        <li>
+          <ThemeToggle />
+        </li>
         <li>
           <a
             href="https://github.com/AtikshSingh007/DSVisualizer"
