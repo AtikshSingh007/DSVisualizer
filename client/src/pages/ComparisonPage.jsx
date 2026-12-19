@@ -1,6 +1,6 @@
 import { useState, useRef, useEffect, useCallback } from 'react';
 import StepControls from '../components/StepControls';
-import SortingCanvas from '../components/SortingCanvas';
+import SplitViewCanvas from '../components/SplitViewCanvas';
 import sortingProblems from '../engine/sortingProblems';
 import { createSortingTracer } from '../engine/sortingTracer';
 import '../styles/ComparisonPage.css';
@@ -294,53 +294,18 @@ export default function ComparisonPage() {
       )}
 
       {/* Split View Visualization */}
-      <div className="split-view-container">
-        <div className="split-panel left-panel">
-          <div className="panel-header">
-            <h3>{leftProblem?.title || 'Left Algorithm'}</h3>
-          </div>
-          <div className="panel-content">
-            {leftTrace.length === 0 ? (
-              <div className="empty-state">
-                <span className="empty-icon">📊</span>
-                <h4>Ready to Compare</h4>
-                <p>Click "Compare Algorithms" to visualize</p>
-              </div>
-            ) : (
-              <SortingCanvas
-                trace={leftTrace}
-                currentStep={Math.min(currentStep, leftTrace.length - 1)}
-                stats={leftStats}
-                complexity={leftComplexity}
-              />
-            )}
-          </div>
-        </div>
-
-        <div className="split-divider"></div>
-
-        <div className="split-panel right-panel">
-          <div className="panel-header">
-            <h3>{rightProblem?.title || 'Right Algorithm'}</h3>
-          </div>
-          <div className="panel-content">
-            {rightTrace.length === 0 ? (
-              <div className="empty-state">
-                <span className="empty-icon">📊</span>
-                <h4>Ready to Compare</h4>
-                <p>Click "Compare Algorithms" to visualize</p>
-              </div>
-            ) : (
-              <SortingCanvas
-                trace={rightTrace}
-                currentStep={Math.min(currentStep, rightTrace.length - 1)}
-                stats={rightStats}
-                complexity={rightComplexity}
-              />
-            )}
-          </div>
-        </div>
-      </div>
+      <SplitViewCanvas
+        leftTrace={leftTrace}
+        rightTrace={rightTrace}
+        currentStep={currentStep}
+        leftStats={leftStats}
+        rightStats={rightStats}
+        leftComplexity={leftComplexity}
+        rightComplexity={rightComplexity}
+        leftTitle={leftProblem?.title}
+        rightTitle={rightProblem?.title}
+        syncScroll={syncMode}
+      />
 
       {/* Comparison Metrics */}
       {leftTrace.length > 0 && rightTrace.length > 0 && (
