@@ -1,5 +1,5 @@
 import { useState, useRef, useEffect, useCallback } from 'react';
-import StepControls from '../components/StepControls';
+import SyncControls from '../components/SyncControls';
 import SplitViewCanvas from '../components/SplitViewCanvas';
 import sortingProblems from '../engine/sortingProblems';
 import { createSortingTracer } from '../engine/sortingTracer';
@@ -263,34 +263,24 @@ export default function ComparisonPage() {
         </div>
       )}
 
-      {/* Playback Controls */}
+      {/* Synchronized Playback Controls */}
       {maxSteps > 0 && (
-        <div className="comparison-controls">
-          <StepControls
-            currentStep={currentStep}
-            totalSteps={maxSteps}
-            isPlaying={isPlaying}
-            speed={speed}
-            onPlay={handlePlay}
-            onPause={handlePause}
-            onStepForward={handleStepForward}
-            onStepBack={handleStepBack}
-            onReset={handleReset}
-            onSpeedChange={setSpeed}
-            onRunAll={handleRunAll}
-          />
-          
-          <div className="sync-toggle">
-            <label>
-              <input
-                type="checkbox"
-                checked={syncMode}
-                onChange={(e) => setSyncMode(e.target.checked)}
-              />
-              <span>Synchronized Playback</span>
-            </label>
-          </div>
-        </div>
+        <SyncControls
+          currentStep={currentStep}
+          maxSteps={maxSteps}
+          isPlaying={isPlaying}
+          speed={speed}
+          syncMode={syncMode}
+          onPlay={handlePlay}
+          onPause={handlePause}
+          onStepForward={handleStepForward}
+          onStepBack={handleStepBack}
+          onReset={handleReset}
+          onSpeedChange={setSpeed}
+          onSyncModeChange={setSyncMode}
+          leftSteps={leftTrace.length}
+          rightSteps={rightTrace.length}
+        />
       )}
 
       {/* Split View Visualization */}
