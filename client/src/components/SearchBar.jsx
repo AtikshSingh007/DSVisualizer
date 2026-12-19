@@ -1,7 +1,6 @@
-import { useState, useEffect, useRef } from 'react';
 import './SearchBar.css';
 
-export default function SearchBar({ onSearchClick }) {
+export default function SearchBar() {
   // Handle click on search bar - open global search modal
   const handleSearchBarClick = () => {
     // Dispatch custom event to open global search
