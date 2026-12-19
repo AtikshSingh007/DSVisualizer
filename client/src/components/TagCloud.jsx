@@ -1,5 +1,5 @@
 import { Link } from 'react-router-dom';
-import { algorithmIndex } from '../utils/searchIndex';
+import searchIndex from '../utils/searchIndex';
 
 export default function TagCloud() {
   // Select 15 popular algorithms with popularity scores (1-5)
