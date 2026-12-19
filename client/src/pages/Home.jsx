@@ -1,6 +1,7 @@
 import { Link } from 'react-router-dom';
 import StatsCounter from '../components/StatsCounter';
 import SearchBar from '../components/SearchBar';
+import TagCloud from '../components/TagCloud';
 
 export default function Home() {
   const visualizers = [
@@ -66,6 +67,8 @@ export default function Home() {
         <StatsCounter stats={stats} />
         
         <SearchBar />
+        
+        <TagCloud />
         
         <div style={{ marginTop: '2rem' }}>
           <Link to="/dp" className="btn btn-primary" style={{ padding: '0.75rem 2rem', fontSize: '1rem', marginRight: '1rem' }}>
