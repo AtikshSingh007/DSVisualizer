@@ -6,6 +6,7 @@ import VisualizerCard from '../components/VisualizerCard';
 import Carousel from '../components/Carousel';
 import HorizontalScroll from '../components/HorizontalScroll';
 import Steps from '../components/Steps';
+import ComparisonChart from '../components/ComparisonChart';
 import { 
   DPPreview, 
   GraphPreview, 
@@ -266,6 +267,23 @@ export default function Home() {
           🚀 Get Started in 3 Steps
         </h2>
         <Steps steps={quickStartSteps} />
+      </section>
+
+      {/* Algorithm Comparison Preview */}
+      <section className="comparison-preview-section" style={{ marginTop: '4rem', width: '100%', maxWidth: '1200px' }}>
+        <h2 style={{ 
+          fontSize: '2rem', 
+          fontWeight: '800', 
+          textAlign: 'center', 
+          marginBottom: '1.5rem',
+          background: 'var(--accent-gradient)',
+          WebkitBackgroundClip: 'text',
+          WebkitTextFillColor: 'transparent',
+          backgroundClip: 'text'
+        }}>
+          ⚖️ Compare Algorithms
+        </h2>
+        <ComparisonChart algorithms={['Bubble Sort', 'Quick Sort']} />
       </section>
 
       <div className="home-cards">
