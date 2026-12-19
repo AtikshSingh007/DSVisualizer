@@ -1,5 +1,5 @@
 import { BrowserRouter as Router, Routes, Route } from 'react-router-dom';
-import { useState, useContext } from 'react';
+import { useState, useContext, useEffect } from 'react';
 import Navbar from './components/Navbar';
 import Home from './pages/Home';
 import DPPage from './pages/DPPage';
@@ -13,26 +13,33 @@ import { ChallengeProvider } from './context/ChallengeContext';
 import { ThemeContext } from './context/ThemeContext';
 import ShortcutsGuide from './components/ShortcutsGuide';
 import ShortcutHint from './components/ShortcutHint';
+import GlobalSearch from './components/GlobalSearch';
 import useKeyboardShortcuts from './hooks/useKeyboardShortcuts';
 
 function AppContent() {
   const [isShortcutsGuideOpen, setIsShortcutsGuideOpen] = useState(false);
+  const [isSearchOpen, setIsSearchOpen] = useState(false);
   const { toggleTheme } = useContext(ThemeContext);
+
+  // Listen for custom event to open global search
+  useEffect(() => {
+    const handleOpenSearch = () => setIsSearchOpen(true);
+    window.addEventListener('openGlobalSearch', handleOpenSearch);
+    return () => window.removeEventListener('openGlobalSearch', handleOpenSearch);
+  }, []);
 
   // Register global keyboard shortcuts
   useKeyboardShortcuts({
     '?': () => setIsShortcutsGuideOpen(true),
     't': () => toggleTheme(),
     '/': () => {
-      // Focus search bar if it exists
-      const searchInput = document.querySelector('input[type="search"], input[placeholder*="Search"]');
-      if (searchInput) {
-        searchInput.focus();
-      }
+      // Open global search modal
+      setIsSearchOpen(true);
     },
     'Escape': () => {
       // Close any open modals
       setIsShortcutsGuideOpen(false);
+      setIsSearchOpen(false);
     }
   });
 
@@ -51,6 +58,10 @@ function AppContent() {
       </Routes>
       
       {/* Global components */}
+      <GlobalSearch 
+        isOpen={isSearchOpen} 
+        onClose={() => setIsSearchOpen(false)} 
+      />
       <ShortcutsGuide 
         isOpen={isShortcutsGuideOpen} 
         onClose={() => setIsShortcutsGuideOpen(false)} 
