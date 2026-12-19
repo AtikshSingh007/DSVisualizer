@@ -1187,3 +1187,140 @@ a:hover {
   display: inline-block;
   margin: 0.5rem;
 }
+
+/* ===== Tree Visualizer Styles ===== */
+.tree-canvas-container {
+  position: relative;
+  width: 100%;
+  min-height: 500px;
+  background: var(--bg-secondary);
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  border: 1px solid var(--border-color);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.tree-canvas {
+  display: block;
+  cursor: default;
+}
+
+.tree-node {
+  cursor: pointer;
+  animation: treeNodeAppear 0.4s ease forwards;
+}
+
+.tree-node circle {
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.tree-node:hover circle {
+  transform: scale(1.1);
+  filter: drop-shadow(0 0 10px currentColor);
+}
+
+.tree-node.state-visiting circle,
+.tree-node.state-comparing circle {
+  animation: nodePulse 0.6s ease-in-out infinite;
+}
+
+.tree-node.state-inserting circle {
+  animation: nodeInsert 0.5s ease forwards;
+}
+
+.tree-node.state-deleting circle {
+  animation: nodeDelete 0.5s ease forwards;
+}
+
+.tree-node.state-rotating circle {
+  animation: nodeRotate 0.8s ease-in-out;
+}
+
+.tree-edge {
+  transition: stroke 0.3s ease, stroke-width 0.3s ease, opacity 0.4s ease;
+  stroke-linecap: round;
+}
+
+.tree-edge.active {
+  stroke: var(--accent-primary);
+  stroke-width: 3;
+}
+
+/* Tree Node Animations */
+@keyframes treeNodeAppear {
+  from {
+    opacity: 0;
+    transform: scale(0.5) translateY(-20px);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1) translateY(0);
+  }
+}
+
+@keyframes nodePulse {
+  0%, 100% {
+    transform: scale(1);
+    opacity: 1;
+  }
+  50% {
+    transform: scale(1.15);
+    opacity: 0.85;
+  }
+}
+
+@keyframes nodeInsert {
+  0% {
+    transform: scale(0);
+    opacity: 0;
+  }
+  50% {
+    transform: scale(1.3);
+  }
+  100% {
+    transform: scale(1);
+    opacity: 1;
+  }
+}
+
+@keyframes nodeDelete {
+  0% {
+    transform: scale(1);
+    opacity: 1;
+  }
+  50% {
+    transform: scale(1.2);
+    opacity: 0.5;
+  }
+  100% {
+    transform: scale(0);
+    opacity: 0;
+  }
+}
+
+@keyframes nodeRotate {
+  0% {
+    transform: rotate(0deg);
+  }
+  25% {
+    transform: rotate(-10deg) scale(1.1);
+  }
+  50% {
+    transform: rotate(10deg) scale(1.1);
+  }
+  75% {
+    transform: rotate(-5deg) scale(1.05);
+  }
+  100% {
+    transform: rotate(0deg) scale(1);
+  }
+}
+
+/* Badge for tree types */
+.badge-tree {
+  background: rgba(139, 92, 246, 0.12);
+  color: var(--accent-primary);
+  text-transform: uppercase;
+}

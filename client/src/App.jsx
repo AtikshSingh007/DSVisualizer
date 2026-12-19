@@ -3,6 +3,7 @@ import Navbar from './components/Navbar';
 import Home from './pages/Home';
 import DPPage from './pages/DPPage';
 import GraphPage from './pages/GraphPage';
+import TreePage from './pages/TreePage';
 
 export default function App() {
   return (
@@ -12,6 +13,7 @@ export default function App() {
         <Route path="/" element={<Home />} />
         <Route path="/dp" element={<DPPage />} />
         <Route path="/graph" element={<GraphPage />} />
+        <Route path="/tree" element={<TreePage />} />
       </Routes>
     </Router>
   );

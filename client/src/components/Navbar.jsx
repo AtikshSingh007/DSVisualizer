@@ -25,6 +25,11 @@ export default function Navbar() {
             Graph Visualizer
           </Link>
         </li>
+        <li>
+          <Link to="/tree" className={location.pathname.startsWith('/tree') ? 'active' : ''}>
+            Tree Visualizer
+          </Link>
+        </li>
         <li className="nav-divider" aria-hidden="true"></li>
         <li>
           <a
