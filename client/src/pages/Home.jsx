@@ -5,6 +5,7 @@ import TagCloud from '../components/TagCloud';
 import VisualizerCard from '../components/VisualizerCard';
 import Carousel from '../components/Carousel';
 import HorizontalScroll from '../components/HorizontalScroll';
+import Steps from '../components/Steps';
 import { 
   DPPreview, 
   GraphPreview, 
@@ -169,6 +170,28 @@ export default function Home() {
     },
   ];
 
+  // Quick start guide steps
+  const quickStartSteps = [
+    {
+      number: 1,
+      icon: '🎯',
+      title: 'Choose Visualizer',
+      description: 'Select from our collection of data structure visualizers including graphs, trees, sorting algorithms, and more.'
+    },
+    {
+      number: 2,
+      icon: '▶️',
+      title: 'Run Algorithm',
+      description: 'Execute the algorithm step-by-step, modify the input data, or write your own custom implementation.'
+    },
+    {
+      number: 3,
+      icon: '✨',
+      title: 'Watch Magic Happen',
+      description: 'See the algorithm come alive with animations, track complexity, and understand how data structures work internally.'
+    }
+  ];
+
   return (
     <div className="home-page" id="home-page">
       <div className="home-hero animate-in">
@@ -226,6 +249,23 @@ export default function Home() {
           🆕 Recently Added
         </h2>
         <HorizontalScroll items={recentlyAdded} />
+      </section>
+
+      {/* Quick Start Guide */}
+      <section className="quick-start-section" style={{ marginTop: '4rem', width: '100%', maxWidth: '1200px' }}>
+        <h2 style={{ 
+          fontSize: '2rem', 
+          fontWeight: '800', 
+          textAlign: 'center', 
+          marginBottom: '1.5rem',
+          background: 'var(--accent-gradient)',
+          WebkitBackgroundClip: 'text',
+          WebkitTextFillColor: 'transparent',
+          backgroundClip: 'text'
+        }}>
+          🚀 Get Started in 3 Steps
+        </h2>
+        <Steps steps={quickStartSteps} />
       </section>
 
       <div className="home-cards">
