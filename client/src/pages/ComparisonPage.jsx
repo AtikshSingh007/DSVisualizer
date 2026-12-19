@@ -1,6 +1,7 @@
 import { useState, useRef, useEffect, useCallback } from 'react';
 import SyncControls from '../components/SyncControls';
 import SplitViewCanvas from '../components/SplitViewCanvas';
+import ComparisonMetrics from '../components/ComparisonMetrics';
 import sortingProblems from '../engine/sortingProblems';
 import { createSortingTracer } from '../engine/sortingTracer';
 import '../styles/ComparisonPage.css';
@@ -299,70 +300,16 @@ export default function ComparisonPage() {
 
       {/* Comparison Metrics */}
       {leftTrace.length > 0 && rightTrace.length > 0 && (
-        <div className="comparison-metrics">
-          <h3>Performance Comparison</h3>
-          <div className="metrics-grid">
-            <div className="metric-row">
-              <div className="metric-label">Comparisons</div>
-              <div className={`metric-value ${leftStats.comparisons < rightStats.comparisons ? 'winner' : ''}`}>
-                {leftStats.comparisons}
-              </div>
-              <div className={`metric-value ${rightStats.comparisons < leftStats.comparisons ? 'winner' : ''}`}>
-                {rightStats.comparisons}
-              </div>
-            </div>
-            
-            <div className="metric-row">
-              <div className="metric-label">Swaps</div>
-              <div className={`metric-value ${leftStats.swaps < rightStats.swaps ? 'winner' : ''}`}>
-                {leftStats.swaps}
-              </div>
-              <div className={`metric-value ${rightStats.swaps < leftStats.swaps ? 'winner' : ''}`}>
-                {rightStats.swaps}
-              </div>
-            </div>
-            
-            <div className="metric-row">
-              <div className="metric-label">Array Accesses</div>
-              <div className={`metric-value ${leftStats.arrayAccesses < rightStats.arrayAccesses ? 'winner' : ''}`}>
-                {leftStats.arrayAccesses}
-              </div>
-              <div className={`metric-value ${rightStats.arrayAccesses < leftStats.arrayAccesses ? 'winner' : ''}`}>
-                {rightStats.arrayAccesses}
-              </div>
-            </div>
-            
-            <div className="metric-row">
-              <div className="metric-label">Total Steps</div>
-              <div className={`metric-value ${leftTrace.length < rightTrace.length ? 'winner' : ''}`}>
-                {leftTrace.length}
-              </div>
-              <div className={`metric-value ${rightTrace.length < leftTrace.length ? 'winner' : ''}`}>
-                {rightTrace.length}
-              </div>
-            </div>
-            
-            <div className="metric-row complexity-row">
-              <div className="metric-label">Time Complexity</div>
-              <div className="metric-value complexity">
-                {leftComplexity?.time || 'N/A'}
-              </div>
-              <div className="metric-value complexity">
-                {rightComplexity?.time || 'N/A'}
-              </div>
-            </div>
-            
-            <div className="metric-row complexity-row">
-              <div className="metric-label">Space Complexity</div>
-              <div className="metric-value complexity">
-                {leftComplexity?.space || 'N/A'}
-              </div>
-              <div className="metric-value complexity">
-                {rightComplexity?.space || 'N/A'}
-              </div>
-            </div>
-          </div>
-        </div>
+        <ComparisonMetrics
+          leftStats={leftStats}
+          rightStats={rightStats}
+          leftComplexity={leftComplexity}
+          rightComplexity={rightComplexity}
+          leftTitle={leftProblem?.title}
+          rightTitle={rightProblem?.title}
+          leftTrace={leftTrace}
+          rightTrace={rightTrace}
+        />
       )}
     </div>
   );
