@@ -1,4 +1,5 @@
 import { Link } from 'react-router-dom';
+import StatsCounter from '../components/StatsCounter';
 
 export default function Home() {
   const visualizers = [
@@ -46,6 +47,12 @@ export default function Home() {
     },
   ];
 
+  const stats = [
+    { icon: '🎯', value: 6, suffix: '', label: 'Visualizers' },
+    { icon: '⚡', value: 35, suffix: '+', label: 'Algorithms' },
+    { icon: '📊', value: 12, suffix: 'K+', label: 'Lines Visualized' },
+  ];
+
   return (
     <div className="home-page" id="home-page">
       <div className="home-hero animate-in">
@@ -54,6 +61,9 @@ export default function Home() {
           Understand complex algorithms through interactive, step-by-step visualizations.
           Write your own code and watch data structures come alive.
         </p>
+        
+        <StatsCounter stats={stats} />
+        
         <Link to="/dp" className="btn btn-primary" style={{ padding: '0.75rem 2rem', fontSize: '1rem', marginRight: '1rem' }}>
           🚀 Launch DP Visualizer
         </Link>
