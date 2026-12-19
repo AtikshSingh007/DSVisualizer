@@ -1,0 +1,420 @@
+{
+  "pbtResults": {},
+  "executionHistory": {
+    "1.1 Create TreePage component structure": [
+      {
+        "executionId": "5ab6614f-14cb-410d-80ab-aab6ebdaa807",
+        "chatSessionId": "sess_841ac810-c4ee-4666-a78d-589a1a5c0da1",
+        "timestamp": 1797640772213
+      },
+      {
+        "executionId": "5ab6614f-14cb-410d-80ab-aab6ebdaa807",
+        "chatSessionId": "sess_841ac810-c4ee-4666-a78d-589a1a5c0da1",
+        "timestamp": 1797640791849
+      },
+      {
+        "executionId": "5ab6614f-14cb-410d-80ab-aab6ebdaa807",
+        "chatSessionId": "sess_841ac810-c4ee-4666-a78d-589a1a5c0da1",
+        "timestamp": 1797641052931
+      }
+    ],
+    "1.2 Implement treeTracer.js engine": [
+      {
+        "executionId": "5ab6614f-14cb-410d-80ab-aab6ebdaa807",
+        "chatSessionId": "sess_841ac810-c4ee-4666-a78d-589a1a5c0da1",
+        "timestamp": 1797640772451
+      },
+      {
+        "executionId": "5ab6614f-14cb-410d-80ab-aab6ebdaa807",
+        "chatSessionId": "sess_841ac810-c4ee-4666-a78d-589a1a5c0da1",
+        "timestamp": 1797641062896
+      },
+      {
+        "executionId": "5ab6614f-14cb-410d-80ab-aab6ebdaa807",
+        "chatSessionId": "sess_841ac810-c4ee-4666-a78d-589a1a5c0da1",
+        "timestamp": 1797641239854
+      }
+    ],
+    "1.3 Implement TreeCanvas component": [
+      {
+        "executionId": "5ab6614f-14cb-410d-80ab-aab6ebdaa807",
+        "chatSessionId": "sess_841ac810-c4ee-4666-a78d-589a1a5c0da1",
+        "timestamp": 1797640772674
+      },
+      {
+        "executionId": "5ab6614f-14cb-410d-80ab-aab6ebdaa807",
+        "chatSessionId": "sess_841ac810-c4ee-4666-a78d-589a1a5c0da1",
+        "timestamp": 1797641252509
+      },
+      {
+        "executionId": "5ab6614f-14cb-410d-80ab-aab6ebdaa807",
+        "chatSessionId": "sess_841ac810-c4ee-4666-a78d-589a1a5c0da1",
+        "timestamp": 1797642495496
+      }
+    ],
+    "1.4 Add treeProblems.js with pre-built problems": [
+      {
+        "executionId": "5ab6614f-14cb-410d-80ab-aab6ebdaa807",
+        "chatSessionId": "sess_841ac810-c4ee-4666-a78d-589a1a5c0da1",
+        "timestamp": 1797640772819
+      },
+      {
+        "executionId": "5ab6614f-14cb-410d-80ab-aab6ebdaa807",
+        "chatSessionId": "sess_841ac810-c4ee-4666-a78d-589a1a5c0da1",
+        "timestamp": 1797642509933
+      },
+      {
+        "executionId": "5ab6614f-14cb-410d-80ab-aab6ebdaa807",
+        "chatSessionId": "sess_841ac810-c4ee-4666-a78d-589a1a5c0da1",
+        "timestamp": 1797642576407
+      }
+    ],
+    "1.5 Add animations and polish for tree visualizer": [
+      {
+        "executionId": "5ab6614f-14cb-410d-80ab-aab6ebdaa807",
+        "chatSessionId": "sess_841ac810-c4ee-4666-a78d-589a1a5c0da1",
+        "timestamp": 1797640772913
+      },
+      {
+        "executionId": "5ab6614f-14cb-410d-80ab-aab6ebdaa807",
+        "chatSessionId": "sess_841ac810-c4ee-4666-a78d-589a1a5c0da1",
+        "timestamp": 1797642589405
+      },
+      {
+        "executionId": "0c43197e-3e65-49d5-9469-9111e0dfe788",
+        "chatSessionId": "sess_841ac810-c4ee-4666-a78d-589a1a5c0da1",
+        "timestamp": 1797643029474
+      },
+      {
+        "executionId": "0c43197e-3e65-49d5-9469-9111e0dfe788",
+        "chatSessionId": "sess_841ac810-c4ee-4666-a78d-589a1a5c0da1",
+        "timestamp": 1797644071530
+      }
+    ],
+    "2.1 Create SortingPage component structure": [
+      {
+        "executionId": "5ab6614f-14cb-410d-80ab-aab6ebdaa807",
+        "chatSessionId": "sess_841ac810-c4ee-4666-a78d-589a1a5c0da1",
+        "timestamp": 1797640773006
+      },
+      {
+        "executionId": "0c43197e-3e65-49d5-9469-9111e0dfe788",
+        "chatSessionId": "sess_841ac810-c4ee-4666-a78d-589a1a5c0da1",
+        "timestamp": 1797644086769
+      },
+      {
+        "executionId": "0c43197e-3e65-49d5-9469-9111e0dfe788",
+        "chatSessionId": "sess_841ac810-c4ee-4666-a78d-589a1a5c0da1",
+        "timestamp": 1797644215257
+      }
+    ],
+    "2.2 Implement sortingTracer.js engine": [
+      {
+        "executionId": "5ab6614f-14cb-410d-80ab-aab6ebdaa807",
+        "chatSessionId": "sess_841ac810-c4ee-4666-a78d-589a1a5c0da1",
+        "timestamp": 1797640773113
+      },
+      {
+        "executionId": "0c43197e-3e65-49d5-9469-9111e0dfe788",
+        "chatSessionId": "sess_841ac810-c4ee-4666-a78d-589a1a5c0da1",
+        "timestamp": 1797644228691
+      },
+      {
+        "executionId": "0c43197e-3e65-49d5-9469-9111e0dfe788",
+        "chatSessionId": "sess_841ac810-c4ee-4666-a78d-589a1a5c0da1",
+        "timestamp": 1797644713757
+      }
+    ],
+    "2.3 Implement SortingCanvas component": [
+      {
+        "executionId": "5ab6614f-14cb-410d-80ab-aab6ebdaa807",
+        "chatSessionId": "sess_841ac810-c4ee-4666-a78d-589a1a5c0da1",
+        "timestamp": 1797640773328
+      },
+      {
+        "executionId": "0c43197e-3e65-49d5-9469-9111e0dfe788",
+        "chatSessionId": "sess_841ac810-c4ee-4666-a78d-589a1a5c0da1",
+        "timestamp": 1797644726538
+      },
+      {
+        "executionId": "0c43197e-3e65-49d5-9469-9111e0dfe788",
+        "chatSessionId": "sess_841ac810-c4ee-4666-a78d-589a1a5c0da1",
+        "timestamp": 1797645303777
+      }
+    ],
+    "2.4 Add sortingProblems.js with sorting algorithms": [
+      {
+        "executionId": "5ab6614f-14cb-410d-80ab-aab6ebdaa807",
+        "chatSessionId": "sess_841ac810-c4ee-4666-a78d-589a1a5c0da1",
+        "timestamp": 1797640773467
+      },
+      {
+        "executionId": "0c43197e-3e65-49d5-9469-9111e0dfe788",
+        "chatSessionId": "sess_841ac810-c4ee-4666-a78d-589a1a5c0da1",
+        "timestamp": 1797645316190
+      },
+      {
+        "executionId": "0c43197e-3e65-49d5-9469-9111e0dfe788",
+        "chatSessionId": "sess_841ac810-c4ee-4666-a78d-589a1a5c0da1",
+        "timestamp": 1797645671714
+      }
+    ],
+    "2.5 Add animations and polish for sorting visualizer": [
+      {
+        "executionId": "5ab6614f-14cb-410d-80ab-aab6ebdaa807",
+        "chatSessionId": "sess_841ac810-c4ee-4666-a78d-589a1a5c0da1",
+        "timestamp": 1797640773581
+      },
+      {
+        "executionId": "0c43197e-3e65-49d5-9469-9111e0dfe788",
+        "chatSessionId": "sess_841ac810-c4ee-4666-a78d-589a1a5c0da1",
+        "timestamp": 1797645683431
+      },
+      {
+        "executionId": "0c43197e-3e65-49d5-9469-9111e0dfe788",
+        "chatSessionId": "sess_841ac810-c4ee-4666-a78d-589a1a5c0da1",
+        "timestamp": 1797646284985
+      }
+    ],
+    "3.1 Create StackQueuePage component structure": [
+      {
+        "executionId": "5ab6614f-14cb-410d-80ab-aab6ebdaa807",
+        "chatSessionId": "sess_841ac810-c4ee-4666-a78d-589a1a5c0da1",
+        "timestamp": 1797640773713
+      },
+      {
+        "executionId": "0c43197e-3e65-49d5-9469-9111e0dfe788",
+        "chatSessionId": "sess_841ac810-c4ee-4666-a78d-589a1a5c0da1",
+        "timestamp": 1797646298313
+      },
+      {
+        "executionId": "0c43197e-3e65-49d5-9469-9111e0dfe788",
+        "chatSessionId": "sess_841ac810-c4ee-4666-a78d-589a1a5c0da1",
+        "timestamp": 1797649359896
+      }
+    ],
+    "3.2 Implement stackQueueTracer.js engine": [
+      {
+        "executionId": "5ab6614f-14cb-410d-80ab-aab6ebdaa807",
+        "chatSessionId": "sess_841ac810-c4ee-4666-a78d-589a1a5c0da1",
+        "timestamp": 1797640775125
+      },
+      {
+        "executionId": "0c43197e-3e65-49d5-9469-9111e0dfe788",
+        "chatSessionId": "sess_841ac810-c4ee-4666-a78d-589a1a5c0da1",
+        "timestamp": 1797649371693
+      },
+      {
+        "executionId": "0c43197e-3e65-49d5-9469-9111e0dfe788",
+        "chatSessionId": "sess_841ac810-c4ee-4666-a78d-589a1a5c0da1",
+        "timestamp": 1797649559212
+      }
+    ],
+    "3.3 Implement StackQueueCanvas component": [
+      {
+        "executionId": "5ab6614f-14cb-410d-80ab-aab6ebdaa807",
+        "chatSessionId": "sess_841ac810-c4ee-4666-a78d-589a1a5c0da1",
+        "timestamp": 1797640775489
+      },
+      {
+        "executionId": "0c43197e-3e65-49d5-9469-9111e0dfe788",
+        "chatSessionId": "sess_841ac810-c4ee-4666-a78d-589a1a5c0da1",
+        "timestamp": 1797649572044
+      },
+      {
+        "executionId": "0c43197e-3e65-49d5-9469-9111e0dfe788",
+        "chatSessionId": "sess_841ac810-c4ee-4666-a78d-589a1a5c0da1",
+        "timestamp": 1797649896058
+      }
+    ],
+    "3.4 Add stackQueueProblems.js with pre-built problems": [
+      {
+        "executionId": "5ab6614f-14cb-410d-80ab-aab6ebdaa807",
+        "chatSessionId": "sess_841ac810-c4ee-4666-a78d-589a1a5c0da1",
+        "timestamp": 1797640775729
+      },
+      {
+        "executionId": "0c43197e-3e65-49d5-9469-9111e0dfe788",
+        "chatSessionId": "sess_841ac810-c4ee-4666-a78d-589a1a5c0da1",
+        "timestamp": 1797649905780
+      },
+      {
+        "executionId": "36c0b94e-44e8-4702-9be4-06be455d5337",
+        "chatSessionId": "sess_841ac810-c4ee-4666-a78d-589a1a5c0da1",
+        "timestamp": 1797661567259
+      },
+      {
+        "executionId": "36c0b94e-44e8-4702-9be4-06be455d5337",
+        "chatSessionId": "sess_841ac810-c4ee-4666-a78d-589a1a5c0da1",
+        "timestamp": 1797661575695
+      },
+      {
+        "executionId": "36c0b94e-44e8-4702-9be4-06be455d5337",
+        "chatSessionId": "sess_841ac810-c4ee-4666-a78d-589a1a5c0da1",
+        "timestamp": 1797661763412
+      }
+    ],
+    "3.5 Add animations and polish for stack/queue visualizer": [
+      {
+        "executionId": "5ab6614f-14cb-410d-80ab-aab6ebdaa807",
+        "chatSessionId": "sess_841ac810-c4ee-4666-a78d-589a1a5c0da1",
+        "timestamp": 1797640775983
+      },
+      {
+        "executionId": "36c0b94e-44e8-4702-9be4-06be455d5337",
+        "chatSessionId": "sess_841ac810-c4ee-4666-a78d-589a1a5c0da1",
+        "timestamp": 1797661772186
+      },
+      {
+        "executionId": "36c0b94e-44e8-4702-9be4-06be455d5337",
+        "chatSessionId": "sess_841ac810-c4ee-4666-a78d-589a1a5c0da1",
+        "timestamp": 1797662525106
+      }
+    ],
+    "4.1 Create LinkedListPage component structure": [
+      {
+        "executionId": "5ab6614f-14cb-410d-80ab-aab6ebdaa807",
+        "chatSessionId": "sess_841ac810-c4ee-4666-a78d-589a1a5c0da1",
+        "timestamp": 1797640776247
+      },
+      {
+        "executionId": "36c0b94e-44e8-4702-9be4-06be455d5337",
+        "chatSessionId": "sess_841ac810-c4ee-4666-a78d-589a1a5c0da1",
+        "timestamp": 1797662537573
+      },
+      {
+        "executionId": "36c0b94e-44e8-4702-9be4-06be455d5337",
+        "chatSessionId": "sess_841ac810-c4ee-4666-a78d-589a1a5c0da1",
+        "timestamp": 1797663014050
+      }
+    ],
+    "4.2 Implement linkedListTracer.js engine": [
+      {
+        "executionId": "5ab6614f-14cb-410d-80ab-aab6ebdaa807",
+        "chatSessionId": "sess_841ac810-c4ee-4666-a78d-589a1a5c0da1",
+        "timestamp": 1797640776528
+      },
+      {
+        "executionId": "36c0b94e-44e8-4702-9be4-06be455d5337",
+        "chatSessionId": "sess_841ac810-c4ee-4666-a78d-589a1a5c0da1",
+        "timestamp": 1797663026315
+      },
+      {
+        "executionId": "36c0b94e-44e8-4702-9be4-06be455d5337",
+        "chatSessionId": "sess_841ac810-c4ee-4666-a78d-589a1a5c0da1",
+        "timestamp": 1797664241271
+      }
+    ],
+    "4.3 Implement LinkedListCanvas component": [
+      {
+        "executionId": "5ab6614f-14cb-410d-80ab-aab6ebdaa807",
+        "chatSessionId": "sess_841ac810-c4ee-4666-a78d-589a1a5c0da1",
+        "timestamp": 1797640776761
+      },
+      {
+        "executionId": "36c0b94e-44e8-4702-9be4-06be455d5337",
+        "chatSessionId": "sess_841ac810-c4ee-4666-a78d-589a1a5c0da1",
+        "timestamp": 1797664253387
+      },
+      {
+        "executionId": "36c0b94e-44e8-4702-9be4-06be455d5337",
+        "chatSessionId": "sess_841ac810-c4ee-4666-a78d-589a1a5c0da1",
+        "timestamp": 1797665018648
+      }
+    ],
+    "4.4 Add linkedListProblems.js with pre-built problems": [
+      {
+        "executionId": "5ab6614f-14cb-410d-80ab-aab6ebdaa807",
+        "chatSessionId": "sess_841ac810-c4ee-4666-a78d-589a1a5c0da1",
+        "timestamp": 1797640776989
+      },
+      {
+        "executionId": "36c0b94e-44e8-4702-9be4-06be455d5337",
+        "chatSessionId": "sess_841ac810-c4ee-4666-a78d-589a1a5c0da1",
+        "timestamp": 1797665031163
+      },
+      {
+        "executionId": "36c0b94e-44e8-4702-9be4-06be455d5337",
+        "chatSessionId": "sess_841ac810-c4ee-4666-a78d-589a1a5c0da1",
+        "timestamp": 1797665322152
+      }
+    ],
+    "4.5 Add animations and polish for linked list visualizer": [
+      {
+        "executionId": "5ab6614f-14cb-410d-80ab-aab6ebdaa807",
+        "chatSessionId": "sess_841ac810-c4ee-4666-a78d-589a1a5c0da1",
+        "timestamp": 1797640777233
+      },
+      {
+        "executionId": "36c0b94e-44e8-4702-9be4-06be455d5337",
+        "chatSessionId": "sess_841ac810-c4ee-4666-a78d-589a1a5c0da1",
+        "timestamp": 1797665334334
+      },
+      {
+        "executionId": "36c0b94e-44e8-4702-9be4-06be455d5337",
+        "chatSessionId": "sess_841ac810-c4ee-4666-a78d-589a1a5c0da1",
+        "timestamp": 1797666816734
+      }
+    ],
+    "5.1 Update Home.jsx to enable all visualizers": [
+      {
+        "executionId": "5ab6614f-14cb-410d-80ab-aab6ebdaa807",
+        "chatSessionId": "sess_841ac810-c4ee-4666-a78d-589a1a5c0da1",
+        "timestamp": 1797640777488
+      },
+      {
+        "executionId": "36c0b94e-44e8-4702-9be4-06be455d5337",
+        "chatSessionId": "sess_841ac810-c4ee-4666-a78d-589a1a5c0da1",
+        "timestamp": 1797667450795
+      },
+      {
+        "executionId": "9b9928ce-fee0-4b0c-89cd-1feba3afd15f",
+        "chatSessionId": "sess_841ac810-c4ee-4666-a78d-589a1a5c0da1",
+        "timestamp": 1797668639316
+      }
+    ],
+    "5.2 Update Navbar.jsx with navigation links": [
+      {
+        "executionId": "5ab6614f-14cb-410d-80ab-aab6ebdaa807",
+        "chatSessionId": "sess_841ac810-c4ee-4666-a78d-589a1a5c0da1",
+        "timestamp": 1797640777801
+      },
+      {
+        "executionId": "9b9928ce-fee0-4b0c-89cd-1feba3afd15f",
+        "chatSessionId": "sess_841ac810-c4ee-4666-a78d-589a1a5c0da1",
+        "timestamp": 1797668657461
+      }
+    ],
+    "5.3 Update README.md with complete feature list": [
+      {
+        "executionId": "5ab6614f-14cb-410d-80ab-aab6ebdaa807",
+        "chatSessionId": "sess_841ac810-c4ee-4666-a78d-589a1a5c0da1",
+        "timestamp": 1797640778023
+      },
+      {
+        "executionId": "9b9928ce-fee0-4b0c-89cd-1feba3afd15f",
+        "chatSessionId": "sess_841ac810-c4ee-4666-a78d-589a1a5c0da1",
+        "timestamp": 1797668668585
+      },
+      {
+        "executionId": "9b9928ce-fee0-4b0c-89cd-1feba3afd15f",
+        "chatSessionId": "sess_841ac810-c4ee-4666-a78d-589a1a5c0da1",
+        "timestamp": 1797668805752
+      }
+    ],
+    "5.4 Final testing and bug fixes": [
+      {
+        "executionId": "5ab6614f-14cb-410d-80ab-aab6ebdaa807",
+        "chatSessionId": "sess_841ac810-c4ee-4666-a78d-589a1a5c0da1",
+        "timestamp": 1797640778248
+      }
+    ],
+    "5.5 Push to remote repository": [
+      {
+        "executionId": "5ab6614f-14cb-410d-80ab-aab6ebdaa807",
+        "chatSessionId": "sess_841ac810-c4ee-4666-a78d-589a1a5c0da1",
+        "timestamp": 1797640778440
+      }
+    ]
+  }
+}
