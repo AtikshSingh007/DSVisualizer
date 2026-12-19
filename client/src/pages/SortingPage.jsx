@@ -5,6 +5,9 @@ import StepControls from '../components/StepControls';
 import SortingCanvas from '../components/SortingCanvas';
 import sortingProblems from '../engine/sortingProblems';
 import { createSortingTracer } from '../engine/sortingTracer';
+import { useChallenges } from '../context/ChallengeContext';
+import Challenge, { ChallengeButton, ChallengeSelector } from '../components/Challenge';
+import { getChallengesByVisualizer } from '../data/challenges';
 
 export default function SortingPage() {
   // Active problem state
@@ -22,6 +25,15 @@ export default function SortingPage() {
   const [isPlaying, setIsPlaying] = useState(false);
   const [speed, setSpeed] = useState(300);
   const [error, setError] = useState(null);
+
+  // Challenge mode state
+  const [showChallengeSelector, setShowChallengeSelector] = useState(false);
+  const [showChallenge, setShowChallenge] = useState(false);
+  const [currentChallenge, setCurrentChallenge] = useState(null);
+  const { recordAttempt, getVisualizerStats } = useChallenges();
+  
+  const challenges = getChallengesByVisualizer('sorting');
+  const visualizerStats = getVisualizerStats('sorting', challenges.length);
 
   const playTimer = useRef(null);
 
@@ -144,6 +156,30 @@ export default function SortingPage() {
     runVisualization();
   };
 
+  // Challenge mode handlers
+  const handleOpenChallengeSelector = () => {
+    setShowChallengeSelector(true);
+  };
+
+  const handleSelectChallenge = (challenge) => {
+    setCurrentChallenge(challenge);
+    setShowChallengeSelector(false);
+    setShowChallenge(true);
+  };
+
+  const handleChallengeComplete = (result) => {
+    recordAttempt(result);
+  };
+
+  const handleCloseChallenge = () => {
+    setShowChallenge(false);
+    setCurrentChallenge(null);
+  };
+
+  const handleCloseChallengeSelector = () => {
+    setShowChallengeSelector(false);
+  };
+
   const currentProblem = sortingProblems.find(p => p.id === activeProblem);
 
   return (
@@ -188,19 +224,25 @@ export default function SortingPage() {
 
         {/* Visualization Section */}
         <div className="viz-section">
-          <StepControls
-            currentStep={currentStep}
-            totalSteps={trace.length}
-            isPlaying={isPlaying}
-            speed={speed}
-            onPlay={handlePlay}
-            onPause={handlePause}
-            onStepForward={handleStepForward}
-            onStepBack={handleStepBack}
-            onReset={handleReset}
-            onSpeedChange={setSpeed}
-            onRunAll={handleRunAll}
-          />
+          <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '1rem' }}>
+            <StepControls
+              currentStep={currentStep}
+              totalSteps={trace.length}
+              isPlaying={isPlaying}
+              speed={speed}
+              onPlay={handlePlay}
+              onPause={handlePause}
+              onStepForward={handleStepForward}
+              onStepBack={handleStepBack}
+              onReset={handleReset}
+              onSpeedChange={setSpeed}
+              onRunAll={handleRunAll}
+            />
+            <ChallengeButton 
+              onClick={handleOpenChallengeSelector} 
+              challengeCount={challenges.length}
+            />
+          </div>
 
           {error && (
             <div className="error-banner" id="error-banner">
@@ -242,6 +284,50 @@ export default function SortingPage() {
           </div>
         </div>
       </div>
+
+      {/* Challenge Modals */}
+      {showChallengeSelector && (
+        <div style={{
+          position: 'fixed',
+          top: 0,
+          left: 0,
+          right: 0,
+          bottom: 0,
+          background: 'rgba(0, 0, 0, 0.8)',
+          display: 'flex',
+          alignItems: 'center',
+          justifyContent: 'center',
+          zIndex: 1000,
+        }}>
+          <ChallengeSelector
+            visualizerName="sorting"
+            onSelectChallenge={handleSelectChallenge}
+            onClose={handleCloseChallengeSelector}
+          />
+        </div>
+      )}
+
+      {showChallenge && currentChallenge && (
+        <div style={{
+          position: 'fixed',
+          top: 0,
+          left: 0,
+          right: 0,
+          bottom: 0,
+          background: 'rgba(0, 0, 0, 0.8)',
+          display: 'flex',
+          alignItems: 'center',
+          justifyContent: 'center',
+          zIndex: 1000,
+        }}>
+          <Challenge
+            visualizerName="sorting"
+            challenge={currentChallenge}
+            onComplete={handleChallengeComplete}
+            onClose={handleCloseChallenge}
+          />
+        </div>
+      )}
     </div>
   );
 }

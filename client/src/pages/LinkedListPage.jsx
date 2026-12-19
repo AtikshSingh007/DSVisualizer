@@ -5,6 +5,9 @@ import StepControls from '../components/StepControls';
 import LinkedListCanvas from '../components/LinkedListCanvas';
 import { createLinkedListTracer } from '../engine/linkedListTracer';
 import linkedListProblemsData from '../engine/linkedListProblems';
+import { useChallenges } from '../context/ChallengeContext';
+import Challenge, { ChallengeButton, ChallengeSelector } from '../components/Challenge';
+import { getChallengesByVisualizer } from '../data/challenges';
 
 // Add custom problem to the problems list
 const linkedListProblems = linkedListProblemsData;

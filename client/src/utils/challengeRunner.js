@@ -4,12 +4,7 @@
  */
 
 import { createSortingTracer } from '../engine/sortingTracer.js';
-import { problems as sortingProblems } from '../engine/sortingProblems.js';
-import { problems as graphProblems } from '../engine/graphProblems.js';
-import { problems as treeProblems } from '../engine/treeProblems.js';
-import { problems as dpProblems } from '../engine/csesProblems.js';
-import { problems as linkedListProblems } from '../engine/linkedListProblems.js';
-import { problems as stackQueueProblems } from '../engine/stackQueueProblems.js';
+import sortingProblems from '../engine/sortingProblems.js';
 
 /**
  * Run a sorting algorithm and get operation counts
@@ -19,7 +14,8 @@ export function runSortingAlgorithm(algorithmName, inputArray) {
     // Find the problem/algorithm
     const problem = sortingProblems.find(
       p => p.id === algorithmName || 
-          p.name.toLowerCase().replace(/\s+/g, '-') === algorithmName
+          p.name?.toLowerCase().replace(/\s+/g, '-') === algorithmName ||
+          p.title?.toLowerCase().replace(/\s+/g, '-') === algorithmName
     );
 
     if (!problem) {
@@ -29,19 +25,33 @@ export function runSortingAlgorithm(algorithmName, inputArray) {
     // Create tracer
     const tracer = createSortingTracer();
     
-    // Run the algorithm
-    const result = tracer.trace(() => {
-      problem.solve(inputArray);
-    });
+    // Prepare inputs
+    const inputs = {
+      arr: Array.isArray(inputArray) ? inputArray : [],
+      algorithmName: problem.title,
+      complexity: problem.complexity?.time || 'O(n²)'
+    };
+
+    // Run the algorithm using execute
+    const result = tracer.execute(problem.code, inputs);
+
+    if (!result.success) {
+      return {
+        success: false,
+        error: result.error,
+        operations: 0,
+      };
+    }
 
     return {
       success: true,
-      operations: result.stats.comparisons,
+      operations: result.stats.comparisons, // Primary metric for sorting
       comparisons: result.stats.comparisons,
       swaps: result.stats.swaps,
       arrayAccesses: result.stats.arrayAccesses,
       trace: result.trace,
       stats: result.stats,
+      complexityData: result.complexityData,
     };
   } catch (error) {
     console.error('Error running sorting algorithm:', error);
