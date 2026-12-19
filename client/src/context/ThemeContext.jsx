@@ -12,12 +12,22 @@ export function ThemeProvider({ children }) {
 
   // Apply theme on mount and when theme changes
   useEffect(() => {
+    // Add transitioning class for smooth animations
+    document.body.classList.add('theme-transitioning');
+    
     applyTheme(theme);
     saveTheme(theme);
     
     // Add theme class to body for additional styling if needed
     document.body.classList.remove('theme-dark', 'theme-light');
     document.body.classList.add(`theme-${theme}`);
+    
+    // Remove transitioning class after animation completes
+    const timer = setTimeout(() => {
+      document.body.classList.remove('theme-transitioning');
+    }, 450); // Slightly longer than transition duration
+    
+    return () => clearTimeout(timer);
   }, [theme]);
 
   // Listen for system theme changes

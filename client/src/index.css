@@ -77,6 +77,17 @@ body {
   /* Smooth theme transitions */
   transition: background-color 400ms cubic-bezier(0.4, 0, 0.2, 1),
               color 400ms cubic-bezier(0.4, 0, 0.2, 1);
+  /* Performance optimization */
+  will-change: background-color, color;
+}
+
+/* Theme transition optimization - applied after first theme change */
+body.theme-transitioning {
+  will-change: background-color, color;
+}
+
+body:not(.theme-transitioning) {
+  will-change: auto;
 }
 
 #root {
@@ -3223,6 +3234,114 @@ a:focus-visible {
   right: -8px;
   color: var(--accent-tertiary);
   border-color: var(--accent-tertiary);
+}
+
+/* ===== Theme Transition Animations ===== */
+/* Smooth theme transitions for all themed elements */
+*,
+*::before,
+*::after {
+  transition-property: background-color, border-color, color, fill, stroke, box-shadow;
+  transition-duration: 400ms;
+  transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* Exceptions: Don't transition these properties */
+button,
+input,
+textarea,
+select,
+a,
+.theme-toggle,
+.theme-toggle-track,
+.theme-toggle-thumb,
+.theme-icon {
+  transition-duration: 250ms;
+}
+
+/* Canvas and SVG elements - smooth color transitions */
+canvas {
+  transition: opacity 300ms ease;
+}
+
+svg,
+svg * {
+  transition: fill 300ms ease, stroke 300ms ease;
+}
+
+/* Cards and panels - fade effect */
+.glass-panel,
+.visualizer-card,
+.dp-card,
+.featured-card {
+  transition: background-color 400ms cubic-bezier(0.4, 0, 0.2, 1),
+              border-color 400ms cubic-bezier(0.4, 0, 0.2, 1),
+              box-shadow 400ms cubic-bezier(0.4, 0, 0.2, 1),
+              transform 200ms ease;
+}
+
+/* Navbar smooth theme transition */
+.navbar {
+  transition: background-color 400ms cubic-bezier(0.4, 0, 0.2, 1),
+              border-color 400ms cubic-bezier(0.4, 0, 0.2, 1),
+              backdrop-filter 400ms cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* Code editor theme transitions */
+.code-editor,
+.cm-editor {
+  transition: background-color 400ms cubic-bezier(0.4, 0, 0.2, 1),
+              color 400ms cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* Performance optimization: use will-change sparingly */
+.theme-dark,
+.theme-light {
+  will-change: background-color, color;
+}
+
+/* Remove will-change after transitions complete */
+.theme-dark *,
+.theme-light * {
+  will-change: auto;
+}
+
+/* Reduced motion support - respect user preferences */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+  }
+  
+  body {
+    will-change: auto !important;
+  }
+}
+
+/* Theme-specific enhancements */
+.theme-dark {
+  color-scheme: dark;
+}
+
+.theme-light {
+  color-scheme: light;
+}
+
+/* Smooth fade-in for newly rendered content during theme change */
+@keyframes themeFadeIn {
+  from {
+    opacity: 0.95;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+body.theme-transitioning #root {
+  animation: themeFadeIn 400ms cubic-bezier(0.4, 0, 0.2, 1);
 }
 
 .element-box .root-marker {
