@@ -40,32 +40,32 @@
   - Show "Launch" and "Demo" buttons on hover
   - **Commit:** "feat(home): enhance visualizer cards with 3D effects and previews"
 
-- [-] 1.6 Create featured algorithms carousel
+- [x] 1.6 Create featured algorithms carousel
   - Build Carousel component with auto-rotation
   - Feature 5 popular algorithms with large previews
   - Add navigation dots and arrows
   - Implement swipe gestures for mobile
   - **Commit:** "feat(home): add featured algorithms carousel"
 
-- [~] 1.7 Add recently added section
+- [x] 1.7 Add recently added section
   - Create HorizontalScroll component
   - Display new visualizers with "NEW" badges
   - Implement smooth horizontal scroll
   - **Commit:** "feat(home): add recently added visualizers section"
 
-- [~] 1.8 Build quick start guide section
+- [x] 1.8 Build quick start guide section
   - Create Steps component (3-step visual guide)
   - Add icons and descriptions
   - Animate steps on scroll into view
   - **Commit:** "feat(home): add quick start guide"
 
-- [~] 1.9 Add algorithm comparison preview section
+- [x] 1.9 Add algorithm comparison preview section
   - Create ComparisonChart preview component
   - Show sample complexity comparison
   - Add "Try Comparison Mode" CTA button
   - **Commit:** "feat(home): add algorithm comparison preview"
 
-- [~] 1.10 Polish home page layout and responsive design
+- [x] 1.10 Polish home page layout and responsive design
   - Ensure all sections are responsive (mobile, tablet, desktop)
   - Add smooth scroll animations
   - Optimize performance (lazy loading)
@@ -76,7 +76,7 @@
 
 ## Phase 2: Dark/Light Theme System 🌓
 
-- [~] 2.1 Create theme system infrastructure
+- [-] 2.1 Create theme system infrastructure
   - Create themes.js with dark and light palettes
   - Set up ThemeContext with React Context API
   - Implement theme persistence (localStorage)
