@@ -166,6 +166,26 @@ export default function LinkedListPage() {
     runVisualization();
   };
 
+  // Challenge handlers
+  const handleOpenChallengeSelector = () => {
+    setShowChallengeSelector(true);
+  };
+
+  const handleSelectChallenge = (challenge) => {
+    setCurrentChallenge(challenge);
+    setShowChallengeSelector(false);
+    setShowChallenge(true);
+  };
+
+  const handleCloseChallenge = () => {
+    setShowChallenge(false);
+    setCurrentChallenge(null);
+  };
+
+  const handleChallengeComplete = (challengeId, result) => {
+    recordAttempt('linkedList', challengeId, result);
+  };
+
   const currentProblem = linkedListProblems.find(p => p.id === activeProblem);
 
   return (
@@ -240,8 +260,13 @@ export default function LinkedListPage() {
             onStepForward={handleStepForward}
             onStepBack={handleStepBack}
             onReset={handleReset}
-            onSpeedChange={setSpeed}
+            onSpeedChange=={setSpeed}
             onRunAll={handleRunAll}
+          />
+          <ChallengeButton 
+            stats={visualizerStats}
+            onClick={handleOpenChallengeSelector} 
+            challengeCount={challenges.length}
           />
 
           {error && (
@@ -307,6 +332,24 @@ export default function LinkedListPage() {
           </div>
         </div>
       </div>
+
+      {/* Challenge System */}
+      {showChallengeSelector && (
+        <ChallengeSelector
+          challenges={challenges}
+          visualizerStats={visualizerStats}
+          onSelectChallenge={handleSelectChallenge}
+          onClose={() => setShowChallengeSelector(false)}
+        />
+      )}
+
+      {showChallenge && currentChallenge && (
+        <Challenge
+          challenge={currentChallenge}
+          onComplete={handleChallengeComplete}
+          onClose={handleCloseChallenge}
+        />
+      )}
     </div>
   );
 }
