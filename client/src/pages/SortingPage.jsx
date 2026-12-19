@@ -8,6 +8,7 @@ import { createSortingTracer } from '../engine/sortingTracer';
 import { useChallenges } from '../context/ChallengeContext';
 import Challenge, { ChallengeButton, ChallengeSelector } from '../components/Challenge';
 import { getChallengesByVisualizer } from '../data/challenges';
+import useKeyboardShortcuts from '../hooks/useKeyboardShortcuts';
 
 export default function SortingPage() {
   // Active problem state
@@ -155,6 +156,50 @@ export default function SortingPage() {
   const handleRunAll = () => {
     runVisualization();
   };
+
+  // Visualizer keyboard shortcuts
+  useKeyboardShortcuts({
+    ' ': () => {
+      // Space: Play/Pause
+      if (trace.length > 0) {
+        if (isPlaying) {
+          handlePause();
+        } else {
+          handlePlay();
+        }
+      }
+    },
+    'ArrowRight': () => {
+      // Right arrow: Step forward
+      if (trace.length > 0) {
+        handleStepForward();
+      }
+    },
+    'ArrowLeft': () => {
+      // Left arrow: Step backward
+      if (trace.length > 0) {
+        handleStepBack();
+      }
+    },
+    'ArrowUp': () => {
+      // Up arrow: Increase speed
+      setSpeed(prev => Math.max(50, prev - 50));
+    },
+    'ArrowDown': () => {
+      // Down arrow: Decrease speed
+      setSpeed(prev => Math.min(1000, prev + 50));
+    },
+    'r': () => {
+      // R: Reset
+      if (trace.length > 0) {
+        handleReset();
+      }
+    },
+    'c': () => {
+      // C: Challenge mode
+      handleOpenChallengeSelector();
+    }
+  });
 
   // Challenge mode handlers
   const handleOpenChallengeSelector = () => {

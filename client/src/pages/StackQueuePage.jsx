@@ -8,6 +8,7 @@ import stackQueueProblems from '../engine/stackQueueProblems';
 import { useChallenges } from '../context/ChallengeContext';
 import Challenge, { ChallengeButton, ChallengeSelector } from '../components/Challenge';
 import { getChallengesByVisualizer } from '../data/challenges';
+import useKeyboardShortcuts from '../hooks/useKeyboardShortcuts';
 
 // Custom code starter templates for each data structure type
 // Helper to parse input arrays from strings
@@ -197,6 +198,21 @@ export default function StackQueuePage() {
   const handleCloseChallengeSelector = () => {
     setShowChallengeSelector(false);
   };
+
+  // Visualizer keyboard shortcuts
+  useKeyboardShortcuts({
+    ' ': () => {
+      if (trace.length > 0) {
+        isPlaying ? handlePause() : handlePlay();
+      }
+    },
+    'ArrowRight': () => trace.length > 0 && handleStepForward(),
+    'ArrowLeft': () => trace.length > 0 && handleStepBack(),
+    'ArrowUp': () => setSpeed(prev => Math.max(50, prev - 50)),
+    'ArrowDown': () => setSpeed(prev => Math.min(1000, prev + 50)),
+    'r': () => trace.length > 0 && handleReset(),
+    'c': () => handleOpenChallengeSelector()
+  });
 
   // Get current structure state at current step
   const getCurrentStructure = () => {

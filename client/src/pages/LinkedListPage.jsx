@@ -8,6 +8,7 @@ import linkedListProblemsData from '../engine/linkedListProblems';
 import { useChallenges } from '../context/ChallengeContext';
 import Challenge, { ChallengeButton, ChallengeSelector } from '../components/Challenge';
 import { getChallengesByVisualizer } from '../data/challenges';
+import useKeyboardShortcuts from '../hooks/useKeyboardShortcuts';
 
 // Add custom problem to the problems list
 const linkedListProblems = linkedListProblemsData;
@@ -186,6 +187,21 @@ export default function LinkedListPage() {
     recordAttempt('linkedList', challengeId, result);
   };
 
+  // Visualizer keyboard shortcuts
+  useKeyboardShortcuts({
+    ' ': () => {
+      if (trace.length > 0) {
+        isPlaying ? handlePause() : handlePlay();
+      }
+    },
+    'ArrowRight': () => trace.length > 0 && handleStepForward(),
+    'ArrowLeft': () => trace.length > 0 && handleStepBack(),
+    'ArrowUp': () => setSpeed(prev => Math.max(50, prev - 50)),
+    'ArrowDown': () => setSpeed(prev => Math.min(1000, prev + 50)),
+    'r': () => trace.length > 0 && handleReset(),
+    'c': () => handleOpenChallengeSelector()
+  });
+
   const currentProblem = linkedListProblems.find(p => p.id === activeProblem);
 
   return (
@@ -260,7 +276,7 @@ export default function LinkedListPage() {
             onStepForward={handleStepForward}
             onStepBack={handleStepBack}
             onReset={handleReset}
-            onSpeedChange=={setSpeed}
+            onSpeedChange={setSpeed}
             onRunAll={handleRunAll}
           />
           <ChallengeButton 

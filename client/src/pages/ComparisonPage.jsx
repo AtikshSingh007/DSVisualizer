@@ -4,6 +4,7 @@ import SplitViewCanvas from '../components/SplitViewCanvas';
 import ComparisonMetrics from '../components/ComparisonMetrics';
 import sortingProblems from '../engine/sortingProblems';
 import { createSortingTracer } from '../engine/sortingTracer';
+import useKeyboardShortcuts from '../hooks/useKeyboardShortcuts';
 import '../styles/ComparisonPage.css';
 
 export default function ComparisonPage() {
@@ -216,6 +217,30 @@ export default function ComparisonPage() {
   const handleRunAll = () => {
     runComparison();
   };
+
+  // Visualizer keyboard shortcuts
+  useKeyboardShortcuts({
+    ' ': () => {
+      const maxSteps = Math.max(leftTrace.length, rightTrace.length);
+      if (maxSteps > 0) {
+        isPlaying ? handlePause() : handlePlay();
+      }
+    },
+    'ArrowRight': () => {
+      const maxSteps = Math.max(leftTrace.length, rightTrace.length);
+      if (maxSteps > 0) handleStepForward();
+    },
+    'ArrowLeft': () => {
+      const maxSteps = Math.max(leftTrace.length, rightTrace.length);
+      if (maxSteps > 0) handleStepBack();
+    },
+    'ArrowUp': () => setSpeed(prev => Math.max(50, prev - 50)),
+    'ArrowDown': () => setSpeed(prev => Math.min(1000, prev + 50)),
+    'r': () => {
+      const maxSteps = Math.max(leftTrace.length, rightTrace.length);
+      if (maxSteps > 0) handleReset();
+    }
+  });
 
   // Get available algorithms (exclude custom)
   const availableAlgorithms = sortingProblems.filter(p => p.id !== 'custom-sort');
