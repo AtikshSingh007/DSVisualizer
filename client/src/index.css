@@ -2215,7 +2215,227 @@ a:hover {
   .comparison-visual {
     gap: 1rem;
   }
-}o;
+}
+
+/* ===== Scroll Animations ===== */
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+.animate-in {
+  animation: fadeInUp 800ms cubic-bezier(0.4, 0, 0.2, 1) forwards;
+}
+
+/* Section animations with delays */
+.featured-section {
+  opacity: 0;
+  animation: fadeInUp 800ms cubic-bezier(0.4, 0, 0.2, 1) 200ms forwards;
+}
+
+.recently-added-section {
+  opacity: 0;
+  animation: fadeInUp 800ms cubic-bezier(0.4, 0, 0.2, 1) 400ms forwards;
+}
+
+.quick-start-section {
+  opacity: 0;
+  animation: fadeInUp 800ms cubic-bezier(0.4, 0, 0.2, 1) 600ms forwards;
+}
+
+.comparison-preview-section {
+  opacity: 0;
+  animation: fadeInUp 800ms cubic-bezier(0.4, 0, 0.2, 1) 800ms forwards;
+}
+
+/* ===== Responsive Layout Improvements ===== */
+.home-page {
+  padding: 3rem 2rem;
+  gap: 4rem;
+}
+
+@media (max-width: 1024px) {
+  .home-page {
+    padding: 2.5rem 1.5rem;
+  }
+
+  .home-hero {
+    padding: 1.5rem;
+  }
+
+  .home-hero h1 {
+    font-size: 2.75rem;
+  }
+
+  .home-hero p {
+    font-size: 1.05rem;
+  }
+}
+
+@media (max-width: 768px) {
+  .home-page {
+    padding: 2rem 1rem;
+  }
+
+  .home-hero {
+    padding: 1.25rem;
+  }
+
+  .home-hero h1 {
+    font-size: 2.25rem;
+  }
+
+  .home-hero p {
+    font-size: 1rem;
+    margin-bottom: 1.5rem;
+  }
+
+  .home-cards {
+    grid-template-columns: 1fr;
+    gap: 1rem;
+    margin-top: 2rem;
+  }
+
+  /* Section spacing on mobile */
+  .featured-section,
+  .recently-added-section,
+  .quick-start-section,
+  .comparison-preview-section {
+    margin-top: 3rem !important;
+  }
+
+  /* Section headings on mobile */
+  .featured-section h2,
+  .recently-added-section h2,
+  .quick-start-section h2,
+  .comparison-preview-section h2 {
+    font-size: 1.5rem !important;
+  }
+}
+
+@media (max-width: 480px) {
+  .home-hero h1 {
+    font-size: 1.85rem;
+  }
+
+  .home-hero p {
+    font-size: 0.95rem;
+  }
+
+  .btn-primary {
+    width: 100%;
+    text-align: center;
+  }
+}
+
+/* ===== Performance Optimizations ===== */
+/* Reduce motion for users who prefer it */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+
+  .home-page::before,
+  .home-page::after,
+  .home-cards::before,
+  .home-cards::after {
+    animation: none !important;
+  }
+}
+
+/* Lazy loading optimization */
+.visualizer-card,
+.mini-card,
+.step,
+.carousel {
+  content-visibility: auto;
+  contain-intrinsic-size: 400px;
+}
+
+/* GPU acceleration for smooth animations */
+.carousel-slides,
+.chart-bar,
+.step,
+.mini-card:hover,
+.visualizer-card:hover,
+.home-card:hover {
+  will-change: transform;
+}
+
+/* Smooth scroll for entire page */
+html {
+  scroll-behavior: smooth;
+}
+
+/* Focus styles for accessibility */
+*:focus-visible {
+  outline: 2px solid var(--accent-primary);
+  outline-offset: 2px;
+}
+
+button:focus-visible,
+a:focus-visible {
+  outline: 2px solid var(--accent-primary);
+  outline-offset: 2px;
+  border-radius: var(--radius-sm);
+}
+
+/* ===== Loading States ===== */
+.skeleton {
+  background: linear-gradient(
+    90deg,
+    var(--bg-tertiary) 25%,
+    var(--bg-secondary) 50%,
+    var(--bg-tertiary) 75%
+  );
+  background-size: 200% 100%;
+  animation: skeleton-loading 1.5s ease-in-out infinite;
+}
+
+@keyframes skeleton-loading {
+  0% {
+    background-position: 200% 0;
+  }
+  100% {
+    background-position: -200% 0;
+  }
+}
+
+/* ===== Print Styles ===== */
+@media print {
+  .navbar,
+  .carousel-arrow,
+  .carousel-dots,
+  .btn,
+  .new-badge {
+    display: none !important;
+  }
+
+  .home-page,
+  .home-hero,
+  .home-cards {
+    background: white !important;
+    color: black !important;
+  }
 }
 
 .card-btn {
