@@ -444,6 +444,118 @@
   margin: 0;
 }
 
+/* ===== Visual Explanation for Best/Worst Case ===== */
+.visual-explanation {
+  margin-top: 1.5rem;
+}
+
+.visual-cases {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1rem;
+  margin-bottom: 1rem;
+}
+
+.visual-case {
+  padding: 1rem;
+  border-radius: var(--radius-md);
+  border: 2px solid;
+}
+
+.visual-case.best-case {
+  background: rgba(52, 211, 153, 0.05);
+  border-color: rgba(52, 211, 153, 0.3);
+}
+
+.visual-case.worst-case {
+  background: rgba(244, 114, 182, 0.05);
+  border-color: rgba(244, 114, 182, 0.3);
+}
+
+.case-header {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  margin-bottom: 0.75rem;
+}
+
+.case-icon {
+  font-size: 1.3rem;
+}
+
+.case-header h6 {
+  font-size: 0.85rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  margin: 0;
+  color: var(--text-primary);
+}
+
+.case-content p {
+  font-size: 0.85rem;
+  color: var(--text-secondary);
+  line-height: 1.6;
+  margin: 0 0 0.5rem 0;
+}
+
+.case-content p:last-child {
+  margin-bottom: 0;
+}
+
+.case-visual {
+  margin-top: 0.75rem;
+  padding: 0.75rem;
+  background: var(--bg-primary);
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--border-color);
+}
+
+.case-visual code {
+  font-family: var(--font-mono);
+  font-size: 0.8rem;
+  color: var(--accent-primary);
+  line-height: 1.6;
+  display: block;
+  white-space: pre-wrap;
+  word-break: break-word;
+}
+
+.real-world-insight {
+  padding: 1rem 1.25rem;
+  background: rgba(139, 92, 246, 0.08);
+  border: 1px solid rgba(139, 92, 246, 0.3);
+  border-left: 4px solid var(--accent-primary);
+  border-radius: var(--radius-md);
+}
+
+.insight-header {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  margin-bottom: 0.5rem;
+}
+
+.insight-icon {
+  font-size: 1.2rem;
+}
+
+.insight-header h6 {
+  font-size: 0.8rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  margin: 0;
+  color: var(--text-primary);
+}
+
+.real-world-insight p {
+  font-size: 0.9rem;
+  color: var(--text-secondary);
+  line-height: 1.6;
+  margin: 0;
+}
+
 .challenge-viz-action {
   margin-top: 1rem;
   padding-top: 1rem;
@@ -700,6 +812,19 @@
     width: 40px;
     height: 40px;
     font-size: 1.5rem;
+  }
+
+  /* Visual explanations on mobile */
+  .visual-cases {
+    grid-template-columns: 1fr;
+  }
+
+  .visual-case {
+    padding: 0.75rem;
+  }
+
+  .case-visual code {
+    font-size: 0.75rem;
   }
 }
 

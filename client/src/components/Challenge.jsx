@@ -5,6 +5,11 @@ import {
   calculateScore, 
   getChallengesByVisualizer 
 } from '../data/challenges';
+import { 
+  runChallengeAlgorithm, 
+  calculateAccuracy, 
+  evaluatePrediction 
+} from '../utils/challengeRunner';
 
 /**
  * Challenge Component
@@ -23,6 +28,8 @@ export default function Challenge({
   const [showHint, setShowHint] = useState(false);
   const [currentHintIndex, setCurrentHintIndex] = useState(0);
   const [runVisualization, setRunVisualization] = useState(false);
+  const [algorithmResult, setAlgorithmResult] = useState(null);
+  const [isRunning, setIsRunning] = useState(false);
 
   useEffect(() => {
     // Reset state when challenge changes
@@ -32,6 +39,8 @@ export default function Challenge({
     setShowHint(false);
     setCurrentHintIndex(0);
     setRunVisualization(false);
+    setAlgorithmResult(null);
+    setIsRunning(false);
   }, [challenge]);
 
   if (!challenge) {
@@ -46,29 +55,103 @@ export default function Challenge({
     );
   }
 
-  const handleSubmit = () => {
+  const handleSubmit = async () => {
     if (!userAnswer) return;
 
-    // Calculate score
-    const scoreResult = calculateScore(challenge, userAnswer);
-    setResult(scoreResult);
-    setSubmitted(true);
+    // For operation count challenges, run the algorithm first
+    if (challenge.type === ChallengeType.OPERATION_COUNT && challenge.testInput) {
+      setIsRunning(true);
+      
+      // Run the algorithm with tracer to get actual operation count
+      const algorithmOutput = runChallengeAlgorithm(
+        challenge.visualizer,
+        challenge.algorithm,
+        challenge.testInput
+      );
+      
+      setAlgorithmResult(algorithmOutput);
+      setIsRunning(false);
 
-    // For operation count challenges, trigger visualization
-    if (challenge.type === ChallengeType.OPERATION_COUNT) {
+      if (algorithmOutput.success) {
+        const actualOperations = algorithmOutput.operations;
+        const predicted = parseInt(userAnswer);
+        
+        // Evaluate the prediction
+        const evaluation = evaluatePrediction(
+          predicted, 
+          actualOperations, 
+          challenge.tolerance, 
+          challenge.partialTolerance
+        );
+        
+        // Calculate accuracy
+        const accuracy = calculateAccuracy(predicted, actualOperations);
+        const difference = Math.abs(predicted - actualOperations);
+        
+        // Determine score
+        let score = 0;
+        let message = '';
+        
+        if (evaluation.isPerfect) {
+          score = challenge.points;
+          message = 'Perfect prediction! 🎯';
+        } else if (evaluation.isPartial) {
+          score = challenge.partialPoints;
+          message = `Close! Off by ${difference} (${accuracy.toFixed(1)}% accurate)`;
+        } else {
+          score = 0;
+          message = `Not quite. Off by ${difference} operations`;
+        }
+        
+        setResult({
+          status: evaluation.status,
+          score,
+          message,
+          actualValue: actualOperations,
+          predicted,
+          difference,
+          accuracy,
+        });
+      } else {
+        // Algorithm run failed
+        setResult({
+          status: 'error',
+          score: 0,
+          message: 'Could not run algorithm: ' + algorithmOutput.error,
+        });
+      }
+      
+      setSubmitted(true);
       setRunVisualization(true);
-    }
+      
+      // Call onComplete callback with results
+      if (onComplete) {
+        onComplete({
+          challengeId: challenge.id,
+          userAnswer,
+          correctAnswer: algorithmOutput.success ? algorithmOutput.operations : challenge.correctAnswer,
+          score: result?.score || 0,
+          status: result?.status || 'error',
+          timestamp: new Date().toISOString(),
+        });
+      }
+    } else {
+      // Regular multiple choice challenge
+      const scoreResult = calculateScore(challenge, userAnswer);
+      setResult(scoreResult);
+      setSubmitted(true);
 
-    // Call onComplete callback with results
-    if (onComplete) {
-      onComplete({
-        challengeId: challenge.id,
-        userAnswer,
-        correctAnswer: challenge.correctAnswer,
-        score: scoreResult.score,
-        status: scoreResult.status,
-        timestamp: new Date().toISOString(),
-      });
+      // Call onComplete callback with results
+      if (onComplete) {
+        onComplete({
+          challengeId: challenge.id,
+          userAnswer,
+          correctAnswer: challenge.correctAnswer,
+          score: scoreResult.score,
+          status: scoreResult.status,
+          timestamp: new Date().toISOString(),
+        });
+      }
     }
   };
 
@@ -79,6 +162,8 @@ export default function Challenge({
     setShowHint(false);
     setCurrentHintIndex(0);
     setRunVisualization(false);
+    setAlgorithmResult(null);
+    setIsRunning(false);
   };
 
   const handleShowHint = () => {
@@ -229,6 +314,7 @@ export default function Challenge({
                 {result.status === 'perfect' && '🎉'}
                 {result.status === 'partial' && '👍'}
                 {result.status === 'incorrect' && '❌'}
+                {result.status === 'error' && '⚠️'}
               </div>
               <div className="result-info">
                 <h4>{result.message}</h4>
@@ -238,20 +324,108 @@ export default function Challenge({
               </div>
             </div>
 
+            {/* Operation Count Comparison */}
+            {challenge.type === ChallengeType.OPERATION_COUNT && result.actualValue !== undefined && (
+              <div className="operation-comparison">
+                <h5>Prediction vs Actual</h5>
+                <div className="comparison-grid">
+                  <div className="comparison-item predicted">
+                    <span className="comparison-label">Your Prediction</span>
+                    <span className="comparison-value">{result.predicted}</span>
+                  </div>
+                  <div className="comparison-arrow">→</div>
+                  <div className="comparison-item actual">
+                    <span className="comparison-label">Actual Operations</span>
+                    <span className="comparison-value">{result.actualValue}</span>
+                  </div>
+                </div>
+                <div className="comparison-stats">
+                  <div className="stat-item">
+                    <span className="stat-label">Difference:</span>
+                    <span className={`stat-value ${result.difference === 0 ? 'perfect' : ''}`}>
+                      {result.difference === 0 ? '0 (Perfect!)' : `${result.difference} operations`}
+                    </span>
+                  </div>
+                  <div className="stat-item">
+                    <span className="stat-label">Accuracy:</span>
+                    <span className="stat-value">{result.accuracy?.toFixed(1)}%</span>
+                  </div>
+                </div>
+              </div>
+            )}
+
+            {/* Algorithm Stats Details */}
+            {algorithmResult && algorithmResult.success && algorithmResult.stats && (
+              <div className="algorithm-stats">
+                <h5>Algorithm Statistics</h5>
+                <div className="stats-grid">
+                  <div className="stat-box">
+                    <span className="stat-icon">🔍</span>
+                    <span className="stat-number">{algorithmResult.stats.comparisons}</span>
+                    <span className="stat-label">Comparisons</span>
+                  </div>
+                  <div className="stat-box">
+                    <span className="stat-icon">🔄</span>
+                    <span className="stat-number">{algorithmResult.stats.swaps}</span>
+                    <span className="stat-label">Swaps</span>
+                  </div>
+                  <div className="stat-box">
+                    <span className="stat-icon">📊</span>
+                    <span className="stat-number">{algorithmResult.stats.arrayAccesses}</span>
+                    <span className="stat-label">Array Accesses</span>
+                  </div>
+                </div>
+              </div>
+            )}
+
             {/* Explanation */}
             <div className="challenge-explanation">
               <h5>Explanation</h5>
               <p>{challenge.explanation}</p>
+              
+              {/* Visual Explanation for Best/Worst Case Challenges */}
+              {challenge.visualExplanation && (
+                <div className="visual-explanation">
+                  <div className="visual-cases">
+                    <div className="visual-case best-case">
+                      <div className="case-header">
+                        <span className="case-icon">✅</span>
+                        <h6>Best Case</h6>
+                      </div>
+                      <div className="case-content">
+                        <p className="case-scenario"><strong>Scenario:</strong> {challenge.visualExplanation.bestCase.scenario}</p>
+                        <p className="case-result"><strong>Result:</strong> {challenge.visualExplanation.bestCase.result}</p>
+                        <div className="case-visual">
+                          <code>{challenge.visualExplanation.bestCase.visual}</code>
+                        </div>
+                      </div>
+                    </div>
+                    
+                    <div className="visual-case worst-case">
+                      <div className="case-header">
+                        <span className="case-icon">⚠️</span>
+                        <h6>Worst Case</h6>
+                      </div>
+                      <div className="case-content">
+                        <p className="case-scenario"><strong>Scenario:</strong> {challenge.visualExplanation.worstCase.scenario}</p>
+                        <p className="case-result"><strong>Result:</strong> {challenge.visualExplanation.worstCase.result}</p>
+                        <div className="case-visual">
+                          <code>{challenge.visualExplanation.worstCase.visual}</code>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                  
+                  <div className="real-world-insight">
+                    <div className="insight-header">
+                      <span className="insight-icon">💡</span>
+                      <h6>Real-World Application</h6>
+                    </div>
+                    <p>{challenge.visualExplanation.realWorld}</p>
+                  </div>
+                </div>
+              )}
             </div>
-
-            {/* Run Visualization Button for Operation Count */}
-            {challenge.type === ChallengeType.OPERATION_COUNT && (
-              <div className="challenge-viz-action">
-                <button className="btn btn-primary" onClick={() => alert('Visualization integration coming soon!')}>
-                  ▶️ Run Visualization to Verify
-                </button>
-              </div>
-            )}
           </div>
         )}
 
@@ -262,15 +436,25 @@ export default function Challenge({
               <button 
                 className="btn btn-secondary" 
                 onClick={onClose}
+                disabled={isRunning}
               >
                 Cancel
               </button>
               <button 
                 className="btn btn-primary" 
                 onClick={handleSubmit}
-                disabled={!userAnswer}
+                disabled={!userAnswer || isRunning}
               >
-                Submit Answer
+                {isRunning ? (
+                  <>
+                    <span className="spinner">⏳</span>
+                    Running Algorithm...
+                  </>
+                ) : (
+                  challenge.type === ChallengeType.OPERATION_COUNT ? 
+                  'Submit & Run Algorithm' : 
+                  'Submit Answer'
+                )}
               </button>
             </>
           ) : (
