@@ -4,6 +4,7 @@ import SearchBar from '../components/SearchBar';
 import TagCloud from '../components/TagCloud';
 import VisualizerCard from '../components/VisualizerCard';
 import Carousel from '../components/Carousel';
+import HorizontalScroll from '../components/HorizontalScroll';
 import { 
   DPPreview, 
   GraphPreview, 
@@ -138,6 +139,36 @@ export default function Home() {
     },
   ];
 
+  // Recently added visualizers
+  const recentlyAdded = [
+    {
+      icon: '🔗',
+      title: 'Linked List',
+      description: 'Singly, doubly, and circular linked lists with pointer manipulation.',
+      link: '/linked-list',
+      badge: 'NEW',
+      algorithmCount: 6,
+      preview: <LinkedListPreview />
+    },
+    {
+      icon: '📚',
+      title: 'Stack & Queue',
+      description: 'Stack, queue, deque operations with animated visualizations.',
+      link: '/stack-queue',
+      badge: 'NEW',
+      algorithmCount: 5,
+      preview: <StackQueuePreview />
+    },
+    {
+      icon: '🔄',
+      title: 'Sorting Visualizer',
+      description: 'Merge sort, quick sort, heap sort with real-time animations.',
+      link: '/sorting',
+      algorithmCount: 7,
+      preview: <SortingPreview />
+    },
+  ];
+
   return (
     <div className="home-page" id="home-page">
       <div className="home-hero animate-in">
@@ -178,6 +209,23 @@ export default function Home() {
           🌟 Featured Algorithms
         </h2>
         <Carousel items={featuredAlgorithms} autoplay={true} interval={5000} />
+      </section>
+
+      {/* Recently Added Section */}
+      <section className="recently-added-section" style={{ marginTop: '4rem', width: '100%', maxWidth: '1200px' }}>
+        <h2 style={{ 
+          fontSize: '2rem', 
+          fontWeight: '800', 
+          textAlign: 'center', 
+          marginBottom: '1.5rem',
+          background: 'var(--accent-gradient)',
+          WebkitBackgroundClip: 'text',
+          WebkitTextFillColor: 'transparent',
+          backgroundClip: 'text'
+        }}>
+          🆕 Recently Added
+        </h2>
+        <HorizontalScroll items={recentlyAdded} />
       </section>
 
       <div className="home-cards">
