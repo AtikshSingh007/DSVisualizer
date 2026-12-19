@@ -20,29 +20,29 @@ export default function Home() {
       icon: '🌳',
       title: 'Tree Visualizer',
       description: 'Binary trees, BST, AVL, Red-Black trees with insert, delete, and traversal animations.',
-      link: '#',
-      status: 'coming-soon',
+      link: '/tree',
+      status: 'available',
     },
     {
       icon: '🔄',
       title: 'Sorting Visualizer',
       description: 'Merge sort, quick sort, heap sort, and more with real-time array animations.',
-      link: '#',
-      status: 'coming-soon',
+      link: '/sorting',
+      status: 'available',
     },
     {
       icon: '📚',
       title: 'Stack & Queue',
       description: 'Stack, queue, deque, and priority queue operations with animated visualizations.',
-      link: '#',
-      status: 'coming-soon',
+      link: '/stack-queue',
+      status: 'available',
     },
     {
       icon: '🔗',
       title: 'Linked List',
       description: 'Singly, doubly, and circular linked lists with pointer manipulation animations.',
-      link: '#',
-      status: 'coming-soon',
+      link: '/linked-list',
+      status: 'available',
     },
   ];
 
@@ -69,7 +69,6 @@ export default function Home() {
             to={viz.link}
             className="home-card animate-in"
             style={{ animationDelay: `${i * 80}ms` }}
-            onClick={(e) => viz.status !== 'available' && e.preventDefault()}
           >
             <div className="card-icon">{viz.icon}</div>
             <h3>{viz.title}</h3>
