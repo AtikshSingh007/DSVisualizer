@@ -198,21 +198,21 @@
   - Implement scoring system
   - **Commit:** "feat(challenge): create challenge system infrastructure"
 
-- [-] 5.2 Implement complexity prediction challenges
+- [x] 5.2 Implement complexity prediction challenges
   - Create complexity quiz questions
   - Add multiple choice interface
   - Implement answer validation
   - Show explanation after answer
   - **Commit:** "feat(challenge): add complexity prediction challenges"
 
-- [-] 5.3 Build operation count challenges
+- [ ] 5.3 Build operation count challenges
   - Create input for numeric predictions
   - Run algorithm and compare results
   - Show difference (predicted vs actual)
   - Award points based on accuracy
   - **Commit:** "feat(challenge): add operation count challenges"
 
-- [-] 5.4 Add best/worst case challenges
+- [x] 5.4 Add best/worst case challenges
   - Create scenario-based questions
   - Test understanding of edge cases
   - Provide visual explanations

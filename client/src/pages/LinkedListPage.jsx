@@ -34,6 +34,15 @@ export default function LinkedListPage() {
   const [speed, setSpeed] = useState(300);
   const [error, setError] = useState(null);
 
+  // Challenge mode state
+  const [showChallengeSelector, setShowChallengeSelector] = useState(false);
+  const [showChallenge, setShowChallenge] = useState(false);
+  const [currentChallenge, setCurrentChallenge] = useState(null);
+  const { recordAttempt, getVisualizerStats } = useChallenges();
+  
+  const challenges = getChallengesByVisualizer('linkedList');
+  const visualizerStats = getVisualizerStats('linkedList', challenges.length);
+
   const playTimer = useRef(null);
 
   // Load problem when selected

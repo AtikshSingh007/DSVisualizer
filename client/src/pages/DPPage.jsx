@@ -7,6 +7,9 @@ import DPGrid1D from '../components/DPGrid1D';
 import DPGrid2D from '../components/DPGrid2D';
 import createDPTracer from '../engine/dpTracer';
 import csesProblems from '../engine/csesProblems';
+import { useChallenges } from '../context/ChallengeContext';
+import Challenge, { ChallengeButton, ChallengeSelector } from '../components/Challenge';
+import { getChallengesByVisualizer } from '../data/challenges';
 
 const CUSTOM_STARTER = `function solve(dp, inputs) {
   // Write your DP logic here.
@@ -43,6 +46,15 @@ export default function DPPage() {
   const [isPlaying, setIsPlaying] = useState(false);
   const [speed, setSpeed] = useState(200);
   const [error, setError] = useState(null);
+
+  // Challenge mode state
+  const [showChallengeSelector, setShowChallengeSelector] = useState(false);
+  const [showChallenge, setShowChallenge] = useState(false);
+  const [currentChallenge, setCurrentChallenge] = useState(null);
+  const { recordAttempt, getVisualizerStats } = useChallenges();
+
+  const challenges = getChallengesByVisualizer('dp');
+  const visualizerStats = getVisualizerStats('dp', challenges.length);
 
   const playTimer = useRef(null);
 
@@ -144,6 +156,30 @@ export default function DPPage() {
     setSelectedCell(selectedCell === key ? null : key);
   };
 
+  // Challenge mode handlers
+  const handleOpenChallengeSelector = () => {
+    setShowChallengeSelector(true);
+  };
+
+  const handleSelectChallenge = (challenge) => {
+    setCurrentChallenge(challenge);
+    setShowChallengeSelector(false);
+    setShowChallenge(true);
+  };
+
+  const handleChallengeComplete = (result) => {
+    recordAttempt(result);
+  };
+
+  const handleCloseChallenge = () => {
+    setShowChallenge(false);
+    setCurrentChallenge(null);
+  };
+
+  const handleCloseChallengeSelector = () => {
+    setShowChallengeSelector(false);
+  };
+
   const currentProblem = activeProblem === 'custom'
     ? { title: 'Custom Code', description: 'Write your own DP solution and visualize it.', approach: '' }
     : csesProblems.find(p => p.id === activeProblem);
@@ -190,19 +226,25 @@ export default function DPPage() {
 
         {/* Visualization Section */}
         <div className="viz-section">
-          <StepControls
-            currentStep={currentStep}
-            totalSteps={trace.length}
-            isPlaying={isPlaying}
-            speed={speed}
-            onPlay={handlePlay}
-            onPause={handlePause}
-            onStepForward={handleStepForward}
-            onStepBack={handleStepBack}
-            onReset={handleReset}
-            onSpeedChange={setSpeed}
-            onRunAll={handleRunAll}
-          />
+          <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '1rem' }}>
+            <StepControls
+              currentStep={currentStep}
+              totalSteps={trace.length}
+              isPlaying={isPlaying}
+              speed={speed}
+              onPlay={handlePlay}
+              onPause={handlePause}
+              onStepForward={handleStepForward}
+              onStepBack={handleStepBack}
+              onReset={handleReset}
+              onSpeedChange={setSpeed}
+              onRunAll={handleRunAll}
+            />
+            <ChallengeButton 
+              onClick={handleOpenChallengeSelector} 
+              challengeCount={challenges.length}
+            />
+          </div>
 
           {error && (
             <div className="error-banner" id="error-banner">
@@ -273,6 +315,50 @@ export default function DPPage() {
           </div>
         </div>
       </div>
+
+      {/* Challenge Modals */}
+      {showChallengeSelector && (
+        <div style={{
+          position: 'fixed',
+          top: 0,
+          left: 0,
+          right: 0,
+          bottom: 0,
+          background: 'rgba(0, 0, 0, 0.8)',
+          display: 'flex',
+          alignItems: 'center',
+          justifyContent: 'center',
+          zIndex: 1000,
+        }}>
+          <ChallengeSelector
+            visualizerName="dp"
+            onSelectChallenge={handleSelectChallenge}
+            onClose={handleCloseChallengeSelector}
+          />
+        </div>
+      )}
+
+      {showChallenge && currentChallenge && (
+        <div style={{
+          position: 'fixed',
+          top: 0,
+          left: 0,
+          right: 0,
+          bottom: 0,
+          background: 'rgba(0, 0, 0, 0.8)',
+          display: 'flex',
+          alignItems: 'center',
+          justifyContent: 'center',
+          zIndex: 1000,
+        }}>
+          <Challenge
+            visualizerName="dp"
+            challenge={currentChallenge}
+            onComplete={handleChallengeComplete}
+            onClose={handleCloseChallenge}
+          />
+        </div>
+      )}
     </div>
   );
 }

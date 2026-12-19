@@ -5,3 +5,21 @@ build/
 .DS_Store
 *.log
 .vscode/
+
+# Kiro spec files
+.kiro/
+
+# Documentation files (keep only README.md)
+*_SUMMARY.md
+*_TEST.md
+*_IMPLEMENTATION.md
+*_README.md
+*_VERIFICATION.md
+*_GUIDE.md
+*_STRUCTURE.md
+TASK_*.md
+TEST_*.md
+ERRORS_FIXED.md
+BEST_WORST_CASE_CHALLENGES.md
+CHALLENGE_SYSTEM_SUMMARY.md
+THEME_SYSTEM_*.md
