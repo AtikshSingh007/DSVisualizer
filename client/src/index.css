@@ -1153,6 +1153,289 @@ a:hover {
   color: var(--text-muted);
 }
 
+/* ===== Enhanced Visualizer Cards with 3D Tilt ===== */
+.visualizer-card {
+  padding: 1.75rem;
+  background: var(--bg-glass);
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-lg);
+  -webkit-backdrop-filter: blur(20px);
+  backdrop-filter: blur(20px);
+  text-align: left;
+  cursor: pointer;
+  transition: all var(--transition-normal);
+  color: inherit;
+  position: relative;
+  overflow: hidden;
+  transform-style: preserve-3d;
+  will-change: transform;
+}
+
+/* Top gradient bar */
+.visualizer-card::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 3px;
+  background: var(--accent-gradient);
+  opacity: 0;
+  transition: opacity var(--transition-normal);
+  z-index: 1;
+}
+
+.visualizer-card:hover::before {
+  opacity: 1;
+}
+
+/* Card elevation on hover */
+.visualizer-card:hover {
+  border-color: var(--accent-primary);
+  box-shadow: var(--shadow-glow);
+}
+
+/* Mini preview thumbnail */
+.card-preview-container {
+  width: 100%;
+  height: 80px;
+  margin: -1.75rem -1.75rem 1rem -1.75rem;
+  background: linear-gradient(135deg, rgba(139, 92, 246, 0.1) 0%, rgba(56, 189, 248, 0.08) 100%);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-bottom: 1px solid var(--border-color);
+  overflow: hidden;
+  position: relative;
+}
+
+.card-preview {
+  width: 100%;
+  height: 100%;
+  opacity: 0.9;
+  transition: transform var(--transition-slow), opacity var(--transition-normal);
+}
+
+.visualizer-card:hover .card-preview {
+  transform: scale(1.05);
+  opacity: 1;
+}
+
+/* Algorithm count badge */
+.card-badge {
+  position: absolute;
+  top: 0.75rem;
+  right: 0.75rem;
+  background: var(--accent-gradient);
+  padding: 0.4rem 0.75rem;
+  border-radius: var(--radius-md);
+  display: flex;
+  align-items: center;
+  gap: 0.3rem;
+  box-shadow: var(--shadow-md);
+  z-index: 2;
+  transition: transform var(--transition-normal);
+}
+
+.visualizer-card:hover .card-badge {
+  transform: scale(1.05);
+}
+
+.badge-count {
+  font-size: 0.95rem;
+  font-weight: 700;
+  color: white;
+}
+
+.badge-label {
+  font-size: 0.65rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  color: rgba(255, 255, 255, 0.9);
+  letter-spacing: 0.5px;
+}
+
+/* Progress ring and icon container */
+.card-icon-container {
+  position: relative;
+  width: 80px;
+  height: 80px;
+  margin: 0 auto 1rem auto;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.progress-ring {
+  position: absolute;
+  top: 0;
+  left: 0;
+  transform: scale(1);
+  transition: transform var(--transition-normal);
+}
+
+.visualizer-card:hover .progress-ring {
+  transform: scale(1.05);
+}
+
+.card-icon {
+  font-size: 2.5rem;
+  position: relative;
+  z-index: 1;
+  transition: transform var(--transition-slow);
+}
+
+.visualizer-card:hover .card-icon {
+  transform: scale(1.1) rotateY(5deg);
+}
+
+/* Title and description */
+.visualizer-card h3 {
+  font-size: 1.2rem;
+  font-weight: 700;
+  margin-bottom: 0.5rem;
+  color: var(--text-primary);
+}
+
+.visualizer-card p {
+  font-size: 0.875rem;
+  color: var(--text-secondary);
+  line-height: 1.6;
+  margin-bottom: 1rem;
+  min-height: 60px;
+}
+
+/* Difficulty distribution chips */
+.difficulty-chips {
+  display: flex;
+  gap: 0.5rem;
+  flex-wrap: wrap;
+  margin-bottom: 0.75rem;
+}
+
+.difficulty-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  padding: 0.25rem 0.6rem;
+  border-radius: var(--radius-sm);
+  font-size: 0.7rem;
+  font-weight: 600;
+  transition: all var(--transition-fast);
+  border: 1px solid transparent;
+}
+
+.chip-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+}
+
+.difficulty-chip.easy {
+  background: rgba(52, 211, 153, 0.15);
+  color: var(--accent-success);
+  border-color: rgba(52, 211, 153, 0.3);
+}
+
+.difficulty-chip.easy .chip-dot {
+  background: var(--accent-success);
+}
+
+.difficulty-chip.medium {
+  background: rgba(251, 191, 36, 0.15);
+  color: var(--accent-warning);
+  border-color: rgba(251, 191, 36, 0.3);
+}
+
+.difficulty-chip.medium .chip-dot {
+  background: var(--accent-warning);
+}
+
+.difficulty-chip.hard {
+  background: rgba(244, 114, 182, 0.15);
+  color: var(--accent-secondary);
+  border-color: rgba(244, 114, 182, 0.3);
+}
+
+.difficulty-chip.hard .chip-dot {
+  background: var(--accent-secondary);
+}
+
+.visualizer-card:hover .difficulty-chip {
+  transform: translateY(-2px);
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.3);
+}
+
+/* Status indicator */
+.visualizer-card .card-status {
+  font-size: 0.72rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  margin-bottom: 0.5rem;
+}
+
+/* Hover action buttons */
+.card-actions {
+  display: flex;
+  gap: 0.5rem;
+  margin-top: 1rem;
+  opacity: 0;
+  transform: translateY(10px);
+  transition: all var(--transition-normal);
+  pointer-events: none;
+}
+
+.visualizer-card:hover .card-actions {
+  opacity: 1;
+  transform: translateY(0);
+  pointer-events: auto;
+}
+
+.card-btn {
+  flex: 1;
+  padding: 0.6rem 1rem;
+  border-radius: var(--radius-md);
+  font-size: 0.85rem;
+  font-weight: 600;
+  text-align: center;
+  transition: all var(--transition-fast);
+  cursor: pointer;
+  text-decoration: none;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.4rem;
+}
+
+.card-btn.primary {
+  background: var(--accent-gradient);
+  color: white;
+  box-shadow: 0 2px 8px rgba(139, 92, 246, 0.3);
+}
+
+.card-btn.primary:hover {
+  box-shadow: 0 4px 12px rgba(139, 92, 246, 0.5);
+  transform: translateY(-2px);
+}
+
+.card-btn.secondary {
+  background: rgba(139, 92, 246, 0.15);
+  color: var(--accent-primary);
+  border: 1px solid var(--border-color);
+}
+
+.card-btn.secondary:hover {
+  background: rgba(139, 92, 246, 0.25);
+  border-color: var(--accent-primary);
+  transform: translateY(-2px);
+}
+
+/* Vanilla Tilt glare effect support */
+.visualizer-card .js-tilt-glare {
+  border-radius: var(--radius-lg);
+}
+
 /* ===== Accessibility: Reduced Motion ===== */
 @media (prefers-reduced-motion: reduce) {
   .home-page {
@@ -1171,11 +1454,21 @@ a:hover {
     opacity: 0.3;
   }
   
-  .home-card {
+  .home-card,
+  .visualizer-card {
     will-change: auto;
   }
   
-  .home-card:hover {
+  .home-card:hover,
+  .visualizer-card:hover {
+    transform: none;
+  }
+  
+  .visualizer-card:hover .card-preview,
+  .visualizer-card:hover .card-icon,
+  .visualizer-card:hover .progress-ring,
+  .visualizer-card:hover .difficulty-chip,
+  .card-btn:hover {
     transform: none;
   }
   

@@ -2,6 +2,15 @@ import { Link } from 'react-router-dom';
 import StatsCounter from '../components/StatsCounter';
 import SearchBar from '../components/SearchBar';
 import TagCloud from '../components/TagCloud';
+import VisualizerCard from '../components/VisualizerCard';
+import { 
+  DPPreview, 
+  GraphPreview, 
+  TreePreview, 
+  SortingPreview, 
+  StackQueuePreview, 
+  LinkedListPreview 
+} from '../components/MiniPreviews';
 
 export default function Home() {
   const visualizers = [
@@ -11,6 +20,10 @@ export default function Home() {
       description: 'Visualize dynamic programming arrays, state transitions, and dependencies. Includes 10 CSES DP problems.',
       link: '/dp',
       status: 'available',
+      algorithmCount: 10,
+      difficulties: { easy: 3, medium: 5, hard: 2 },
+      userProgress: 0,
+      PreviewComponent: DPPreview,
     },
     {
       icon: '📈',
@@ -18,6 +31,10 @@ export default function Home() {
       description: 'BFS, DFS, Dijkstra, topological sort, and cycle detection with step-by-step animations.',
       link: '/graph',
       status: 'available',
+      algorithmCount: 8,
+      difficulties: { easy: 2, medium: 4, hard: 2 },
+      userProgress: 0,
+      PreviewComponent: GraphPreview,
     },
     {
       icon: '🌳',
@@ -25,6 +42,10 @@ export default function Home() {
       description: 'Binary trees, BST, AVL, Red-Black trees with insert, delete, and traversal animations.',
       link: '/tree',
       status: 'available',
+      algorithmCount: 6,
+      difficulties: { easy: 2, medium: 3, hard: 1 },
+      userProgress: 0,
+      PreviewComponent: TreePreview,
     },
     {
       icon: '🔄',
@@ -32,6 +53,10 @@ export default function Home() {
       description: 'Merge sort, quick sort, heap sort, and more with real-time array animations.',
       link: '/sorting',
       status: 'available',
+      algorithmCount: 7,
+      difficulties: { easy: 3, medium: 3, hard: 1 },
+      userProgress: 0,
+      PreviewComponent: SortingPreview,
     },
     {
       icon: '📚',
@@ -39,6 +64,10 @@ export default function Home() {
       description: 'Stack, queue, deque, and priority queue operations with animated visualizations.',
       link: '/stack-queue',
       status: 'available',
+      algorithmCount: 5,
+      difficulties: { easy: 3, medium: 2, hard: 0 },
+      userProgress: 0,
+      PreviewComponent: StackQueuePreview,
     },
     {
       icon: '🔗',
@@ -46,6 +75,10 @@ export default function Home() {
       description: 'Singly, doubly, and circular linked lists with pointer manipulation animations.',
       link: '/linked-list',
       status: 'available',
+      algorithmCount: 6,
+      difficulties: { easy: 2, medium: 3, hard: 1 },
+      userProgress: 0,
+      PreviewComponent: LinkedListPreview,
     },
   ];
 
@@ -82,19 +115,7 @@ export default function Home() {
 
       <div className="home-cards">
         {visualizers.map((viz, i) => (
-          <Link
-            key={viz.title}
-            to={viz.link}
-            className="home-card animate-in"
-            style={{ animationDelay: `${i * 80}ms` }}
-          >
-            <div className="card-icon">{viz.icon}</div>
-            <h3>{viz.title}</h3>
-            <p>{viz.description}</p>
-            <div className={`card-status ${viz.status}`}>
-              {viz.status === 'available' ? '● Available' : '○ Coming Soon'}
-            </div>
-          </Link>
+          <VisualizerCard key={viz.title} visualizer={viz} index={i} />
         ))}
       </div>
     </div>
