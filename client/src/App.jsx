@@ -5,10 +5,11 @@ import DPPage from './pages/DPPage';
 import GraphPage from './pages/GraphPage';
 import TreePage from './pages/TreePage';
 import SortingPage from './pages/SortingPage';
+import StackQueuePage from './pages/StackQueuePage';
 
 export default function App() {
   return (
-    <Router>
+    <Router basename="/DSVisualizer">
       <Navbar />
       <Routes>
         <Route path="/" element={<Home />} />
@@ -16,6 +17,7 @@ export default function App() {
         <Route path="/graph" element={<GraphPage />} />
         <Route path="/tree" element={<TreePage />} />
         <Route path="/sorting" element={<SortingPage />} />
+        <Route path="/stack-queue" element={<StackQueuePage />} />
       </Routes>
     </Router>
   );
