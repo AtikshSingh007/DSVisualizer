@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from 'react';
+import { getCanvasColors, lightenColor, darkenColor, hexToRgba } from '../utils/canvasColors';
 
 /**
  * GraphCanvas - Visualizes graph nodes and edges with algorithm execution
@@ -66,6 +67,9 @@ export default function GraphCanvas({ trace, currentStep, graph }) {
     // Clear canvas
     ctx.clearRect(0, 0, rect.width, rect.height);
 
+    // Get theme-aware colors
+    const colors = getCanvasColors();
+
     // Get current state from trace
     const currentTrace = trace.slice(0, currentStep + 1);
     const visitedNodes = new Set();
@@ -111,16 +115,16 @@ export default function GraphCanvas({ trace, currentStep, graph }) {
       ctx.lineTo(toPos.x, toPos.y);
       
       if (isHighlight) {
-        ctx.strokeStyle = '#fbbf24';
+        ctx.strokeStyle = colors.warning;
         ctx.lineWidth = 3;
-        ctx.shadowColor = '#fbbf24';
+        ctx.shadowColor = colors.warning;
         ctx.shadowBlur = 10;
       } else if (isTraversed) {
-        ctx.strokeStyle = '#8b5cf6';
+        ctx.strokeStyle = colors.primary;
         ctx.lineWidth = 2;
         ctx.shadowBlur = 0;
       } else {
-        ctx.strokeStyle = 'rgba(156, 163, 175, 0.3)';
+        ctx.strokeStyle = hexToRgba(colors.textMuted, 0.3);
         ctx.lineWidth = 1.5;
         ctx.shadowBlur = 0;
       }
@@ -155,12 +159,12 @@ export default function GraphCanvas({ trace, currentStep, graph }) {
         const midX = (fromPos.x + toPos.x) / 2;
         const midY = (fromPos.y + toPos.y) / 2;
         
-        ctx.fillStyle = '#1f2937';
+        ctx.fillStyle = colors.bgTertiary;
         ctx.beginPath();
         ctx.arc(midX, midY, 12, 0, 2 * Math.PI);
         ctx.fill();
         
-        ctx.fillStyle = '#e5e7eb';
+        ctx.fillStyle = colors.textPrimary;
         ctx.font = '11px Inter, sans-serif';
         ctx.textAlign = 'center';
         ctx.textBaseline = 'middle';
@@ -182,18 +186,18 @@ export default function GraphCanvas({ trace, currentStep, graph }) {
       const gradient = ctx.createRadialGradient(pos.x - 5, pos.y - 5, 0, pos.x, pos.y, radius);
       
       if (isHighlight) {
-        gradient.addColorStop(0, '#fbbf24');
-        gradient.addColorStop(1, '#f59e0b');
-        ctx.shadowColor = '#fbbf24';
+        gradient.addColorStop(0, colors.warning);
+        gradient.addColorStop(1, darkenColor(colors.warning, 10));
+        ctx.shadowColor = colors.warning;
         ctx.shadowBlur = 15;
       } else if (isVisited) {
-        gradient.addColorStop(0, '#a78bfa');
-        gradient.addColorStop(1, '#8b5cf6');
-        ctx.shadowColor = '#8b5cf6';
+        gradient.addColorStop(0, lightenColor(colors.primary, 15));
+        gradient.addColorStop(1, colors.primary);
+        ctx.shadowColor = colors.primary;
         ctx.shadowBlur = isHovered ? 12 : 8;
       } else {
-        gradient.addColorStop(0, '#374151');
-        gradient.addColorStop(1, '#1f2937');
+        gradient.addColorStop(0, lightenColor(colors.bgTertiary, 10));
+        gradient.addColorStop(1, colors.bgTertiary);
         ctx.shadowBlur = isHovered ? 8 : 0;
       }
 
@@ -203,15 +207,15 @@ export default function GraphCanvas({ trace, currentStep, graph }) {
       ctx.fill();
       
       // Draw border
-      ctx.strokeStyle = isHighlight ? '#fbbf24' : 
-                        isVisited ? '#a78bfa' : 
-                        'rgba(139, 92, 246, 0.3)';
+      ctx.strokeStyle = isHighlight ? colors.warning : 
+                        isVisited ? lightenColor(colors.primary, 15) : 
+                        colors.borderColor;
       ctx.lineWidth = isHighlight ? 3 : 2;
       ctx.stroke();
       ctx.shadowBlur = 0;
 
       // Draw node label
-      ctx.fillStyle = '#ffffff';
+      ctx.fillStyle = colors.textPrimary;
       ctx.font = 'bold 14px Inter, sans-serif';
       ctx.textAlign = 'center';
       ctx.textBaseline = 'middle';

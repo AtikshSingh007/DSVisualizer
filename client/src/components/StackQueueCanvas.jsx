@@ -1,4 +1,5 @@
 import { useState, useMemo } from 'react';
+import { getCanvasColors, getNodeColor } from '../utils/canvasColors';
 
 /**
  * StackQueueCanvas - Visualizes stacks, queues, deques, and priority queues
@@ -6,6 +7,9 @@ import { useState, useMemo } from 'react';
  */
 export default function StackQueueCanvas({ trace, currentStep, structure, structureType = 'stack' }) {
   const [hoveredIndex, setHoveredIndex] = useState(null);
+  
+  // Get theme-aware colors
+  const colors = getCanvasColors();
 
   // Get element state based on current trace step
   const getElementState = (index) => {
@@ -45,22 +49,9 @@ export default function StackQueueCanvas({ trace, currentStep, structure, struct
     return 'default';
   };
 
-  // Get color based on state
+  // Get color based on state - now uses theme-aware colors
   const getElementColor = (state) => {
-    switch (state) {
-      case 'inserting':
-        return '#34d399'; // success green
-      case 'removing':
-        return '#f472b6'; // secondary pink
-      case 'active':
-        return '#fbbf24'; // warning yellow
-      case 'front':
-      case 'rear':
-        return '#38bdf8'; // tertiary blue
-      case 'default':
-      default:
-        return '#8b5cf6'; // primary purple
-    }
+    return getNodeColor(state, colors);
   };
 
   // Get current step description
@@ -232,7 +223,7 @@ export default function StackQueueCanvas({ trace, currentStep, structure, struct
                     style={{
                       backgroundColor: color,
                       boxShadow: state !== 'default' || isHovered ? `0 0 20px ${color}40` : 'none',
-                      borderColor: isFront || isRear ? '#38bdf8' : 'transparent'
+                      borderColor: isFront || isRear ? colors.tertiary : 'transparent'
                     }}
                   >
                     <span className="element-value">{element}</span>
@@ -300,7 +291,7 @@ export default function StackQueueCanvas({ trace, currentStep, structure, struct
                     style={{
                       backgroundColor: color,
                       boxShadow: state !== 'default' || isHovered ? `0 0 20px ${color}40` : 'none',
-                      borderColor: isFront || isRear ? '#38bdf8' : 'transparent'
+                      borderColor: isFront || isRear ? colors.tertiary : 'transparent'
                     }}
                   >
                     <span className="element-value">{element}</span>
@@ -373,7 +364,7 @@ export default function StackQueueCanvas({ trace, currentStep, structure, struct
                     style={{
                       backgroundColor: color,
                       boxShadow: state !== 'default' || isHovered ? `0 0 20px ${color}40` : 'none',
-                      borderColor: isRoot ? '#fbbf24' : 'transparent'
+                      borderColor: isRoot ? colors.warning : 'transparent'
                     }}
                   >
                     <span className="element-value">{element.value !== undefined ? element.value : element}</span>

@@ -1,4 +1,5 @@
 import { useRef, useState, useMemo } from 'react';
+import { getCanvasColors, getNodeColor, getNodeBorderColor } from '../utils/canvasColors';
 
 /**
  * LinkedListCanvas - Visualizes linked lists with algorithm execution
@@ -7,6 +8,9 @@ import { useRef, useState, useMemo } from 'react';
 export default function LinkedListCanvas({ trace, currentStep, head, listType = 'singly' }) {
   const svgRef = useRef(null);
   const [hoveredNode, setHoveredNode] = useState(null);
+  
+  // Get theme-aware colors
+  const colors = getCanvasColors();
 
   // Constants for layout
   const NODE_WIDTH = 80;
@@ -159,35 +163,13 @@ export default function LinkedListCanvas({ trace, currentStep, head, listType = 
     return 'default';
   };
 
-  // Get node color based on state
-  const getNodeColor = (state) => {
-    switch (state) {
-      case 'inserting':
-        return '#34d399'; // Green
-      case 'deleting':
-        return '#f472b6'; // Pink
-      case 'current':
-        return '#fbbf24'; // Yellow
-      case 'searching':
-        return '#38bdf8'; // Blue
-      default:
-        return '#374151'; // Gray
-    }
+  // Get node color based on state - now uses theme-aware colors
+  const getNodeColorForState = (state) => {
+    return getNodeColor(state, colors);
   };
 
-  const getNodeBorderColor = (state) => {
-    switch (state) {
-      case 'inserting':
-        return '#10b981';
-      case 'deleting':
-        return '#ec4899';
-      case 'current':
-        return '#f59e0b';
-      case 'searching':
-        return '#0ea5e9';
-      default:
-        return '#6b7280';
-    }
+  const getNodeBorderColorForState = (state) => {
+    return getNodeBorderColor(state, colors);
   };
 
   // Handle mouse hover
@@ -464,8 +446,8 @@ export default function LinkedListCanvas({ trace, currentStep, head, listType = 
           {collectNodes.map((node, idx) => {
             const state = getNodeState(node.id);
             const isHovered = hoveredNode === node.id;
-            const fillColor = getNodeColor(state);
-            const borderColor = getNodeBorderColor(state);
+            const fillColor = getNodeColorForState(state);
+            const borderColor = getNodeBorderColorForState(state);
 
             return (
               <g

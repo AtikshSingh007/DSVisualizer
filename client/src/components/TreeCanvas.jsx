@@ -1,4 +1,5 @@
 import { useRef, useState, useMemo } from 'react';
+import { getCanvasColors, getNodeColor, getNodeBorderColor } from '../utils/canvasColors';
 
 /**
  * TreeCanvas - Visualizes binary trees with algorithm execution
@@ -7,6 +8,9 @@ import { useRef, useState, useMemo } from 'react';
 export default function TreeCanvas({ trace, currentStep, root, treeType = 'bst' }) {
   const svgRef = useRef(null);
   const [hoveredNode, setHoveredNode] = useState(null);
+  
+  // Get theme-aware colors
+  const colors = getCanvasColors();
 
   // Calculate tree layout using simplified Reingold-Tilford algorithm
   const nodePositions = useMemo(() => {
@@ -156,36 +160,36 @@ export default function TreeCanvas({ trace, currentStep, root, treeType = 'bst' 
     setHoveredNode(foundNode);
   };
 
-  // Get node color based on tree type and state
-  const getNodeColor = (node, state) => {
+  // Get node color based on tree type and state - now uses theme-aware colors
+  const getNodeColorForState = (node, state) => {
     // State-based colors (highest priority)
-    if (state === 'visiting' || state === 'comparing') return '#fbbf24'; // warning
-    if (state === 'inserting') return '#34d399'; // success
-    if (state === 'deleting') return '#f472b6'; // secondary
-    if (state === 'rotating') return '#38bdf8'; // tertiary
-    if (state === 'visited') return '#8b5cf6'; // primary
+    if (state === 'visiting' || state === 'comparing') return colors.warning;
+    if (state === 'inserting') return colors.success;
+    if (state === 'deleting') return colors.secondary;
+    if (state === 'rotating') return colors.tertiary;
+    if (state === 'visited') return colors.primary;
 
     // Red-Black tree colors
     if (treeType === 'rb' && node.color) {
-      return node.color === 'RED' ? '#ef4444' : '#1f2937';
+      return node.color === 'RED' ? '#ef4444' : colors.bgTertiary;
     }
 
     // Default color
-    return '#374151';
+    return colors.bgTertiary;
   };
 
-  const getNodeBorderColor = (node, state) => {
-    if (state === 'visiting' || state === 'comparing') return '#fbbf24';
-    if (state === 'inserting') return '#34d399';
-    if (state === 'deleting') return '#f472b6';
-    if (state === 'rotating') return '#38bdf8';
-    if (state === 'visited') return '#a78bfa';
+  const getNodeBorderColorForState = (node, state) => {
+    if (state === 'visiting' || state === 'comparing') return colors.warning;
+    if (state === 'inserting') return colors.success;
+    if (state === 'deleting') return colors.secondary;
+    if (state === 'rotating') return colors.tertiary;
+    if (state === 'visited') return colors.cellBase;
     
     if (treeType === 'rb' && node.color === 'RED') {
       return '#fca5a5';
     }
     
-    return 'rgba(139, 92, 246, 0.3)';
+    return colors.borderColor;
   };
 
   // Get current step description
@@ -303,8 +307,8 @@ export default function TreeCanvas({ trace, currentStep, root, treeType = 'bst' 
             const state = getNodeState(node.id);
             const isHovered = hoveredNode === node.id;
             const radius = 25;
-            const fillColor = getNodeColor(node, state);
-            const borderColor = getNodeBorderColor(node, state);
+            const fillColor = getNodeColorForState(node, state);
+            const borderColor = getNodeBorderColorForState(node, state);
 
             return (
               <g
