@@ -35,6 +35,46 @@ export default function ComparisonPage() {
   
   const playTimer = useRef(null);
 
+  // Keyboard shortcuts
+  useEffect(() => {
+    const handleKeyPress = (e) => {
+      // Only handle shortcuts if we have traces
+      if (leftTrace.length === 0 && rightTrace.length === 0) return;
+      
+      // Prevent shortcuts if user is typing in input
+      if (e.target.tagName === 'INPUT' || e.target.tagName === 'TEXTAREA') return;
+
+      switch(e.key) {
+        case ' ':
+          e.preventDefault();
+          if (isPlaying) {
+            handlePause();
+          } else {
+            handlePlay();
+          }
+          break;
+        case 'ArrowRight':
+          e.preventDefault();
+          handleStepForward();
+          break;
+        case 'ArrowLeft':
+          e.preventDefault();
+          handleStepBack();
+          break;
+        case 'r':
+        case 'R':
+          e.preventDefault();
+          handleReset();
+          break;
+        default:
+          break;
+      }
+    };
+
+    window.addEventListener('keydown', handleKeyPress);
+    return () => window.removeEventListener('keydown', handleKeyPress);
+  }, [isPlaying, leftTrace.length, rightTrace.length, currentStep]); // eslint-disable-line react-hooks/exhaustive-deps
+
   // Update complexity when algorithms change
   useEffect(() => {
     const leftProblem = sortingProblems.find(p => p.id === leftAlgorithm);
@@ -85,6 +125,11 @@ export default function ComparisonPage() {
         return;
       }
 
+      // Warn if array is too large
+      if (inputArray.length > 100) {
+        setError('Warning: Large arrays may take longer to visualize. Consider using smaller arrays for better performance.');
+      }
+
       // Execute left algorithm
       const leftTracer = createSortingTracer();
       const leftResult = leftTracer.execute(leftProblem.code, { arr: inputArray });
@@ -111,7 +156,11 @@ export default function ComparisonPage() {
       setRightTrace(rightResult.trace);
       setRightStats(rightResult.stats);
       setCurrentStep(0);
-      setError(null);
+      
+      // Clear error if warning was shown
+      if (inputArray.length <= 100) {
+        setError(null);
+      }
     } catch (err) {
       setError(`Execution error: ${err.message}`);
       setLeftTrace([]);
@@ -182,6 +231,27 @@ export default function ComparisonPage() {
       <div className="comparison-header">
         <h1>🔄 Algorithm Comparison</h1>
         <p>Compare two sorting algorithms side-by-side</p>
+        
+        {maxSteps === 0 && (
+          <div className="info-panel">
+            <div className="info-icon">💡</div>
+            <div className="info-content">
+              <strong>How to use:</strong>
+              <ol>
+                <li>Select two algorithms from the dropdowns below</li>
+                <li>Enter an array of numbers (comma-separated)</li>
+                <li>Click "Compare Algorithms" to visualize</li>
+                <li>Use playback controls to step through the comparison</li>
+              </ol>
+              <div className="keyboard-shortcuts">
+                <strong>Keyboard Shortcuts:</strong> 
+                <span className="shortcut"><kbd>Space</kbd> Play/Pause</span>
+                <span className="shortcut"><kbd>←→</kbd> Step</span>
+                <span className="shortcut"><kbd>R</kbd> Reset</span>
+              </div>
+            </div>
+          </div>
+        )}
       </div>
 
       {/* Input Section */}
