@@ -3,6 +3,7 @@ import StatsCounter from '../components/StatsCounter';
 import SearchBar from '../components/SearchBar';
 import TagCloud from '../components/TagCloud';
 import VisualizerCard from '../components/VisualizerCard';
+import Carousel from '../components/Carousel';
 import { 
   DPPreview, 
   GraphPreview, 
@@ -88,6 +89,55 @@ export default function Home() {
     { icon: '📊', value: 12, suffix: 'K+', label: 'Lines Visualized' },
   ];
 
+  // Featured algorithms for carousel
+  const featuredAlgorithms = [
+    {
+      icon: '⚡',
+      name: 'Dijkstra\'s Algorithm',
+      description: 'Find the shortest path between nodes in a weighted graph. Perfect for navigation systems, network routing, and pathfinding.',
+      complexity: 'O((V + E) log V)',
+      difficulty: 'Medium',
+      link: '/graph?problem=dijkstra',
+      preview: <GraphPreview />
+    },
+    {
+      icon: '🚀',
+      name: 'Quick Sort',
+      description: 'One of the fastest sorting algorithms in practice. Uses divide-and-conquer to efficiently sort arrays.',
+      complexity: 'O(n log n)',
+      difficulty: 'Medium',
+      link: '/sorting?problem=quick-sort',
+      preview: <SortingPreview />
+    },
+    {
+      icon: '🌳',
+      name: 'AVL Tree Rotation',
+      description: 'Self-balancing binary search tree with guaranteed O(log n) operations through automatic rotations.',
+      complexity: 'O(log n)',
+      difficulty: 'Hard',
+      link: '/tree?problem=avl-rotation',
+      preview: <TreePreview />
+    },
+    {
+      icon: '💎',
+      name: 'Coin Change (DP)',
+      description: 'Classic dynamic programming problem. Find the minimum number of coins needed to make a target amount.',
+      complexity: 'O(n × amount)',
+      difficulty: 'Medium',
+      link: '/dp?problem=coin-change',
+      preview: <DPPreview />
+    },
+    {
+      icon: '🔗',
+      name: 'Reverse Linked List',
+      description: 'Fundamental linked list operation. Learn to manipulate pointers and reverse a linked list in-place.',
+      complexity: 'O(n)',
+      difficulty: 'Easy',
+      link: '/linked-list?problem=reverse',
+      preview: <LinkedListPreview />
+    },
+  ];
+
   return (
     <div className="home-page" id="home-page">
       <div className="home-hero animate-in">
@@ -112,6 +162,23 @@ export default function Home() {
           </Link>
         </div>
       </div>
+
+      {/* Featured Algorithms Carousel */}
+      <section className="featured-section" style={{ marginTop: '4rem', width: '100%', maxWidth: '1200px' }}>
+        <h2 style={{ 
+          fontSize: '2rem', 
+          fontWeight: '800', 
+          textAlign: 'center', 
+          marginBottom: '1.5rem',
+          background: 'var(--accent-gradient)',
+          WebkitBackgroundClip: 'text',
+          WebkitTextFillColor: 'transparent',
+          backgroundClip: 'text'
+        }}>
+          🌟 Featured Algorithms
+        </h2>
+        <Carousel items={featuredAlgorithms} autoplay={true} interval={5000} />
+      </section>
 
       <div className="home-cards">
         {visualizers.map((viz, i) => (
