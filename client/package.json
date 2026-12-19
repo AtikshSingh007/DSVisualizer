@@ -17,8 +17,10 @@
   "dependencies": {
     "@monaco-editor/react": "^4.7.0",
     "axios": "^1.15.2",
+    "chart.js": "^4.6.3",
     "fuse.js": "^7.5.0",
     "react": "^19.2.5",
+    "react-chartjs-2": "^6.0.1",
     "react-dom": "^19.2.5",
     "react-router-dom": "^7.14.2",
     "vanilla-tilt": "^1.8.1"
