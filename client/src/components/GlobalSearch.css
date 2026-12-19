@@ -279,18 +279,21 @@
 }
 
 /* Recent Searches */
-.recent-searches {
+.recent-searches,
+.popular-algorithms {
   padding: 8px;
 }
 
-.recent-header {
+.recent-header,
+.popular-header {
   display: flex;
   align-items: center;
   justify-content: space-between;
   padding: 12px 16px 8px;
 }
 
-.recent-header h3 {
+.recent-header h3,
+.popular-header h3 {
   font-size: 13px;
   font-weight: 600;
   color: var(--text-secondary, #a0a0b8);

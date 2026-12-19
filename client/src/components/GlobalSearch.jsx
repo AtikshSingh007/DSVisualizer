@@ -5,7 +5,7 @@
 
 import { useState, useEffect, useRef } from 'react';
 import { useNavigate } from 'react-router-dom';
-import { smartSearch, getSearchSuggestions } from '../utils/fuzzySearch';
+import { smartSearch, getPopularAlgorithms } from '../utils/fuzzySearch';
 import './GlobalSearch.css';
 
 function GlobalSearch({ isOpen, onClose }) {
@@ -13,6 +13,7 @@ function GlobalSearch({ isOpen, onClose }) {
   const [results, setResults] = useState([]);
   const [selectedIndex, setSelectedIndex] = useState(0);
   const [recentSearches, setRecentSearches] = useState([]);
+  const [popularAlgorithms, setPopularAlgorithms] = useState([]);
   const [showSuggestions, setShowSuggestions] = useState(false);
   
   const inputRef = useRef(null);
@@ -28,6 +29,9 @@ function GlobalSearch({ isOpen, onClose }) {
         console.error('Failed to parse recent searches:', e);
       }
     }
+    
+    // Load popular algorithms
+    setPopularAlgorithms(getPopularAlgorithms(8));
   }, []);
 
   // Focus input when modal opens
@@ -79,9 +83,11 @@ function GlobalSearch({ isOpen, onClose }) {
 
   // Handle keyboard navigation
   const handleKeyDown = (e) => {
-    if (!results.length && !recentSearches.length) return;
+    if (!results.length && !recentSearches.length && !popularAlgorithms.length) return;
 
-    const displayList = query.trim() === '' ? recentSearches : results;
+    const displayList = query.trim() === '' 
+      ? (recentSearches.length > 0 ? recentSearches : popularAlgorithms)
+      : results;
     const maxIndex = displayList.length - 1;
 
     switch (e.key) {
@@ -97,7 +103,7 @@ function GlobalSearch({ isOpen, onClose }) {
         e.preventDefault();
         if (displayList.length > 0) {
           const selected = query.trim() === '' 
-            ? displayList[selectedIndex] 
+            ? displayList[selectedIndex]
             : displayList[selectedIndex].algorithm;
           selectAlgorithm(selected);
         }
@@ -292,7 +298,52 @@ function GlobalSearch({ isOpen, onClose }) {
         )}
 
         {/* Empty State */}
-        {query.trim() === '' && recentSearches.length === 0 && (
+        {query.trim() === '' && recentSearches.length === 0 && popularAlgorithms.length > 0 && (
+          <div className="popular-algorithms">
+            <div className="popular-header">
+              <h3>Popular Algorithms</h3>
+            </div>
+            <div className="search-results" role="list">
+              {popularAlgorithms.map((algorithm, index) => (
+                <div
+                  key={algorithm.id}
+                  className={`result-item ${index === selectedIndex ? 'selected' : ''}`}
+                  onClick={() => selectAlgorithm(algorithm)}
+                  onMouseEnter={() => setSelectedIndex(index)}
+                  role="listitem"
+                >
+                  <div className="result-icon">
+                    {getCategoryIcon(algorithm.category)}
+                  </div>
+                  <div className="result-content">
+                    <div className="result-header">
+                      <span className="result-name">{algorithm.name}</span>
+                      <span className={`difficulty-badge ${algorithm.difficulty}`}>
+                        {algorithm.difficulty}
+                      </span>
+                    </div>
+                    <div className="result-meta">
+                      <span className="category-tag">{formatCategory(algorithm.category)}</span>
+                      <span className="complexity-tag">{algorithm.complexity.time}</span>
+                    </div>
+                  </div>
+                  <svg className="chevron-icon" width="16" height="16" viewBox="0 0 16 16" fill="none">
+                    <path 
+                      d="M6 4l4 4-4 4" 
+                      stroke="currentColor" 
+                      strokeWidth="2" 
+                      strokeLinecap="round" 
+                      strokeLinejoin="round"
+                    />
+                  </svg>
+                </div>
+              ))}
+            </div>
+          </div>
+        )}
+
+        {/* Empty State (no popular algorithms) */}
+        {query.trim() === '' && recentSearches.length === 0 && popularAlgorithms.length === 0 && (
           <div className="empty-state">
             <svg width="64" height="64" viewBox="0 0 64 64" fill="none">
               <circle cx="28" cy="28" r="20" stroke="currentColor" strokeWidth="3" opacity="0.3"/>
