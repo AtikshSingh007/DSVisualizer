@@ -31,8 +31,18 @@ export default function Navbar() {
           </Link>
         </li>
         <li>
+          <Link to="/stack-queue" className={location.pathname.startsWith('/stack-queue') ? 'active' : ''}>
+            Stack & Queue
+          </Link>
+        </li>
+        <li>
           <Link to="/sorting" className={location.pathname.startsWith('/sorting') ? 'active' : ''}>
             Sorting Visualizer
+          </Link>
+        </li>
+        <li>
+          <Link to="/linked-list" className={location.pathname.startsWith('/linked-list') ? 'active' : ''}>
+            Linked List
           </Link>
         </li>
         <li className="nav-divider" aria-hidden="true"></li>

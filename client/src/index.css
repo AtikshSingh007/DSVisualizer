@@ -238,6 +238,38 @@ a:hover {
   letter-spacing: 1.5px;
 }
 
+.sidebar-tabs {
+  display: flex;
+  gap: 0.25rem;
+  padding: 0.5rem;
+  border-bottom: 1px solid var(--border-color);
+  background: var(--bg-primary);
+}
+
+.tab-button {
+  flex: 1;
+  padding: 0.5rem 0.75rem;
+  font-size: 0.8rem;
+  font-weight: 500;
+  color: var(--text-secondary);
+  background: transparent;
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-sm);
+  cursor: pointer;
+  transition: all var(--transition-fast);
+}
+
+.tab-button:hover {
+  background: var(--bg-hover);
+  color: var(--text-primary);
+}
+
+.tab-button.active {
+  background: var(--accent-primary);
+  color: white;
+  border-color: var(--accent-primary);
+}
+
 .sidebar-content {
   flex: 1;
   overflow-y: auto;
@@ -1334,4 +1366,490 @@ a:hover {
   background: rgba(139, 92, 246, 0.12);
   color: var(--accent-primary);
   text-transform: uppercase;
+}
+
+/* ===== Stack/Queue/Deque/Priority Queue Visualizer Styles ===== */
+.stack-queue-canvas-container {
+  position: relative;
+  width: 100%;
+  min-height: 500px;
+  background: var(--bg-secondary);
+  border-radius: var(--radius-lg);
+  overflow: auto;
+  border: 1px solid var(--border-color);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 2rem;
+}
+
+/* Stack Styles */
+.stack-container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1rem;
+  max-width: 300px;
+  width: 100%;
+}
+
+.stack-elements {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  width: 100%;
+}
+
+.stack-element {
+  opacity: 0;
+  animation: stackElementAppear 0.4s ease forwards;
+}
+
+.stack-element.state-inserting {
+  animation: stackPush 0.5s ease forwards;
+}
+
+.stack-element.state-removing {
+  animation: stackPop 0.5s ease forwards;
+}
+
+/* Queue Styles */
+.queue-container,
+.deque-container {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  max-width: 100%;
+  overflow-x: auto;
+  padding: 1rem 0;
+}
+
+.queue-elements,
+.deque-elements {
+  display: flex;
+  gap: 0.5rem;
+  flex-wrap: nowrap;
+}
+
+.queue-element,
+.deque-element {
+  opacity: 0;
+  animation: queueElementAppear 0.4s ease forwards;
+}
+
+.queue-element.state-inserting,
+.deque-element.state-inserting {
+  animation: queueEnqueue 0.5s ease forwards;
+}
+
+.queue-element.state-removing,
+.deque-element.state-removing {
+  animation: queueDequeue 0.5s ease forwards;
+}
+
+/* Priority Queue Styles */
+.priority-queue-container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1.5rem;
+  width: 100%;
+}
+
+.priority-queue-elements {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  justify-content: center;
+  max-width: 900px;
+}
+
+.priority-queue-element {
+  opacity: 0;
+  animation: pqElementAppear 0.4s ease forwards;
+  position: relative;
+}
+
+.priority-queue-element.state-inserting {
+  animation: pqInsert 0.5s ease forwards;
+}
+
+.priority-queue-element.state-removing {
+  animation: pqRemove 0.5s ease forwards;
+}
+
+.priority-queue-element.root {
+  transform: scale(1.1);
+}
+
+/* Element Box Styles */
+.element-box {
+  min-width: 80px;
+  height: 60px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  border-radius: var(--radius-md);
+  border: 2px solid transparent;
+  position: relative;
+  cursor: pointer;
+  transition: all var(--transition-normal);
+  font-family: var(--font-mono);
+  padding: 0.5rem;
+}
+
+.element-box.hovered {
+  transform: scale(1.1);
+  z-index: 10;
+  filter: brightness(1.2);
+}
+
+.element-box .element-value {
+  font-size: 1.1rem;
+  font-weight: 700;
+  color: white;
+  line-height: 1;
+}
+
+.element-box .element-index {
+  font-size: 0.65rem;
+  color: rgba(255, 255, 255, 0.7);
+  margin-top: 0.25rem;
+}
+
+.element-box .element-priority {
+  font-size: 0.7rem;
+  color: rgba(255, 255, 255, 0.8);
+  background: rgba(0, 0, 0, 0.3);
+  padding: 0.1rem 0.4rem;
+  border-radius: var(--radius-sm);
+  margin-top: 0.2rem;
+}
+
+.element-box .position-marker {
+  position: absolute;
+  top: -8px;
+  font-size: 0.6rem;
+  font-weight: 700;
+  padding: 0.1rem 0.4rem;
+  border-radius: var(--radius-sm);
+  background: var(--bg-primary);
+  border: 1px solid var(--border-color);
+  letter-spacing: 0.5px;
+}
+
+.element-box .front-marker {
+  left: -8px;
+  color: var(--accent-tertiary);
+  border-color: var(--accent-tertiary);
+}
+
+.element-box .rear-marker {
+  right: -8px;
+  color: var(--accent-tertiary);
+  border-color: var(--accent-tertiary);
+}
+
+.element-box .root-marker {
+  top: -10px;
+  left: 50%;
+  transform: translateX(-50%);
+  color: var(--accent-warning);
+  border-color: var(--accent-warning);
+}
+
+/* Structure Labels */
+.structure-label {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: var(--text-secondary);
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+
+.structure-label.top,
+.structure-label.bottom {
+  flex-direction: column;
+  gap: 0.25rem;
+}
+
+.structure-label.left,
+.structure-label.right {
+  flex-direction: row;
+}
+
+.structure-label .label-arrow {
+  font-size: 1.2rem;
+  color: var(--accent-primary);
+}
+
+.structure-label .label-arrow.bidirectional {
+  font-size: 1.5rem;
+  color: var(--accent-tertiary);
+}
+
+/* Heap Info Tooltip */
+.heap-info {
+  position: absolute;
+  top: 100%;
+  left: 50%;
+  transform: translateX(-50%);
+  margin-top: 0.5rem;
+  background: rgba(16, 16, 30, 0.95);
+  -webkit-backdrop-filter: blur(10px);
+  backdrop-filter: blur(10px);
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-sm);
+  padding: 0.5rem 0.75rem;
+  font-size: 0.7rem;
+  color: var(--text-secondary);
+  white-space: nowrap;
+  z-index: 20;
+  animation: fadeIn 0.2s ease;
+  box-shadow: var(--shadow-md);
+}
+
+.heap-info .heap-relation {
+  margin: 0.1rem 0;
+}
+
+/* Heap Legend */
+.heap-legend {
+  display: flex;
+  justify-content: center;
+  padding: 0.75rem 1rem;
+  background: var(--bg-glass);
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-md);
+  -webkit-backdrop-filter: blur(10px);
+  backdrop-filter: blur(10px);
+  max-width: 600px;
+}
+
+.heap-legend .legend-item {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: 0.75rem;
+  color: var(--text-secondary);
+}
+
+.heap-legend .legend-icon {
+  font-size: 1rem;
+}
+
+/* Stack/Queue Animations */
+@keyframes stackElementAppear {
+  from {
+    opacity: 0;
+    transform: translateY(-20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes stackPush {
+  0% {
+    opacity: 0;
+    transform: translateY(-40px) scale(0.8);
+  }
+  60% {
+    transform: translateY(5px) scale(1.05);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes stackPop {
+  0% {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+  40% {
+    transform: translateY(-10px) scale(1.1);
+  }
+  100% {
+    opacity: 0;
+    transform: translateY(-40px) scale(0.8);
+  }
+}
+
+@keyframes queueElementAppear {
+  from {
+    opacity: 0;
+    transform: translateX(-20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+@keyframes queueEnqueue {
+  0% {
+    opacity: 0;
+    transform: translateX(40px) scale(0.8);
+  }
+  60% {
+    transform: translateX(-5px) scale(1.05);
+  }
+  100% {
+    opacity: 1;
+    transform: translateX(0) scale(1);
+  }
+}
+
+@keyframes queueDequeue {
+  0% {
+    opacity: 1;
+    transform: translateX(0) scale(1);
+  }
+  40% {
+    transform: translateX(-10px) scale(1.1);
+  }
+  100% {
+    opacity: 0;
+    transform: translateX(-40px) scale(0.8);
+  }
+}
+
+@keyframes pqElementAppear {
+  from {
+    opacity: 0;
+    transform: scale(0.8);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+@keyframes pqInsert {
+  0% {
+    opacity: 0;
+    transform: scale(0) rotate(180deg);
+  }
+  60% {
+    transform: scale(1.15) rotate(-10deg);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1) rotate(0deg);
+  }
+}
+
+@keyframes pqRemove {
+  0% {
+    opacity: 1;
+    transform: scale(1) rotate(0deg);
+  }
+  40% {
+    transform: scale(1.2) rotate(10deg);
+  }
+  100% {
+    opacity: 0;
+    transform: scale(0) rotate(-180deg);
+  }
+}
+
+/* Pulsing animation for active elements */
+.state-active .element-box {
+  animation: elementPulse 0.6s ease-in-out infinite;
+}
+
+@keyframes elementPulse {
+  0%, 100% {
+    transform: scale(1);
+    opacity: 1;
+  }
+  50% {
+    transform: scale(1.1);
+    opacity: 0.9;
+  }
+}
+
+/* ===== Linked List Visualizer Styles ===== */
+.sidebar-section {
+  padding: 0.75rem 0.5rem;
+  border-bottom: 1px solid var(--border-color);
+}
+
+.sidebar-section-title {
+  font-size: 0.75rem;
+  font-weight: 600;
+  color: var(--text-muted);
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  padding: 0 0.5rem;
+  margin-bottom: 0.5rem;
+}
+
+.list-type-selector {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+}
+
+.list-type-btn {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 0.65rem 1rem;
+  background: var(--bg-tertiary);
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-sm);
+  color: var(--text-secondary);
+  font-family: var(--font-sans);
+  font-size: 0.85rem;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all var(--transition-fast);
+  text-align: left;
+  width: 100%;
+}
+
+.list-type-btn:hover {
+  background: var(--bg-hover);
+  border-color: var(--accent-primary);
+  color: var(--text-primary);
+}
+
+.list-type-btn.active {
+  background: rgba(139, 92, 246, 0.15);
+  border-color: var(--accent-primary);
+  color: var(--accent-primary);
+  box-shadow: 0 0 10px rgba(139, 92, 246, 0.2);
+}
+
+.list-type-icon {
+  font-size: 1.1rem;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 24px;
+}
+
+.list-type-label {
+  flex: 1;
+  font-size: 0.82rem;
+}
+
+.linked-list-canvas-placeholder {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 400px;
+  color: var(--text-muted);
+  font-size: 0.9rem;
+  background: var(--bg-secondary);
+  border-radius: var(--radius-lg);
+  border: 1px solid var(--border-color);
 }
