@@ -23,3 +23,10 @@ ERRORS_FIXED.md
 BEST_WORST_CASE_CHALLENGES.md
 CHALLENGE_SYSTEM_SUMMARY.md
 THEME_SYSTEM_*.md
+# .gitignore additions
+# Documentation files
+*_DOCUMENTATION.md
+*_PLAN.md
+*_SUMMARY.md
+IMPLEMENTATION_*.md
+LLM_*.md
